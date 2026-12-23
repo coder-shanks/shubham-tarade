@@ -14,9 +14,9 @@ export const products: Project[] = [
     slug: "globant",
     image: "/work/globant.svg",
     alt: "",
-    title: "Frontend engineering for Deloitte",
+    title: "Full-stack engineering for Deloitte",
     description:
-      "I led frontend development for a platform where teams add applications, manage access and track how people use each feature.",
+      "I led frontend development and contributed to the APIs for a platform where teams add applications, manage access and track feature usage.",
     stack: ["Micro-frontends", "Unified Registry", "RBAC", "Analytics"],
     notes: [
       [
@@ -25,7 +25,7 @@ export const products: Project[] = [
       ],
       [
         "Automating setup",
-        "I built the interfaces for setting up workspaces, granting access, importing data and checking cloud health. These features helped automate infrastructure provisioning and cut DevOps costs by about 40%.",
+        "I built interfaces for setting up workspaces, granting access, importing data and checking cloud health. I also worked on the platform’s APIs with Next.js and Express.js. Automating cloud setup helped cut DevOps costs by about 40%.",
       ],
       [
         "Getting ready for testing",

@@ -9,13 +9,16 @@ import {
   SiGraphql,
   SiJenkins,
   SiJest,
+  SiNestjs,
   SiNextdotjs,
+  SiNodedotjs,
   SiPostgresql,
   SiReact,
   SiTailwindcss,
   SiTypescript,
 } from "react-icons/si"
 import { TbTestPipe } from "react-icons/tb"
+import { VscAzure } from "react-icons/vsc"
 
 const groups = [
   {
@@ -32,6 +35,8 @@ const groups = [
     name: "Backend and data",
     tools: [
       ["Express", SiExpress],
+      ["Node.js", SiNodedotjs, "#529d41"],
+      ["NestJS", SiNestjs, "#e0234e"],
       ["GraphQL", SiGraphql, "#dd329b"],
       [".NET Core", SiDotnet, "#9066e8"],
       ["PostgreSQL", SiPostgresql, "#497ead"],
@@ -39,15 +44,16 @@ const groups = [
     ],
   },
   {
-    name: "Testing and cloud",
+    name: "Cloud and testing",
     tools: [
+      ["GCP", SiGooglecloud, "#4384ef"],
+      ["AWS", FaAws, "#df8711"],
+      ["Azure", VscAzure, "#1684d5"],
       ["Jest", SiJest, "#c04a60"],
       ["Cypress", SiCypress],
       ["NUnit", TbTestPipe, "#339e6d"],
       ["GitHub Actions", SiGithubactions, "#3889f5"],
       ["Jenkins", SiJenkins],
-      ["GCP", SiGooglecloud, "#4384ef"],
-      ["AWS", FaAws, "#df8711"],
     ],
   },
 ] as const

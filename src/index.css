@@ -520,7 +520,7 @@ article p {
 }
 .toolkit > div {
   display: grid;
-  grid-template-columns: 22% 1fr;
+  grid-template-columns: minmax(155px, 18%) 1fr;
   align-items: baseline;
   gap: 15px;
   padding: 23px 0;
@@ -550,7 +550,7 @@ article p {
   font-size: 14px;
   font-weight: 490;
   letter-spacing: -0.012em;
-  padding: 8px 12px;
+  padding: 8px 10px;
   border-radius: 9px;
   background: var(--paper);
   box-shadow: 0 1px 2px #0000000c;
@@ -795,7 +795,6 @@ dialog .stack {
   }
   .toolkit li {
     font-size: 13px;
-    padding: 8px 10px;
     gap: 6px;
   }
   .toolkit ul {

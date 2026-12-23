@@ -11,7 +11,7 @@
     "github": "https://github.com/coder-shanks",
     "blog": "https://fullyunderstood.com/"
   },
-  "summary": "I have 9+ years in software. Since joining Globant in May 2022, I’ve worked on projects for Deloitte. I lead frontend architecture for a platform used by over 10,000 people.",
+  "summary": "I have 9+ years in software. Since joining Globant in May 2022, I’ve worked across the stack for Deloitte, helping scale a platform to 10,000+ users.",
   "skills": [
     {
       "category": "Frontend",
@@ -27,6 +27,8 @@
       "category": "Backend",
       "technologies": [
         "Express.js",
+        "Node.js",
+        "NestJS",
         "REST APIs",
         "GraphQL",
         "C# (.NET Core)"
@@ -73,7 +75,8 @@
       "category": "Cloud",
       "technologies": [
         "GCP",
-        "AWS"
+        "AWS",
+        "Azure"
       ]
     },
     {
@@ -88,7 +91,7 @@
     {
       "title": "Senior Full Stack Developer",
       "company": "Globant",
-      "overview": "I designed the micro-frontend architecture and built tools that let teams set up cloud resources on demand. That automation helped cut DevOps costs by about 40%. I also trained over 300 colleagues to use the platform.",
+      "overview": "I designed the micro-frontend architecture and helped build APIs with Next.js and Express.js. I built tools that let teams set up cloud resources on demand, helping cut DevOps costs by about 40%. I also trained over 300 colleagues to use the platform.",
       "period": "May 2022 – Present",
       "current": true,
       "bullets": [

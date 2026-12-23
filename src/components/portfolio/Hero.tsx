@@ -22,9 +22,9 @@ export function Hero() {
             and CI/CD.
           </p>
           <p>
-            I helped scale a platform to <strong>10,000+ users</strong> and led
-            UI development at RedBrick AI as its revenue grew{" "}
-            <strong>15×</strong>.
+            At Globant, I helped scale a client platform to{" "}
+            <strong>10,000+ users</strong>. At RedBrick AI, I led UI development
+            as the company’s revenue grew <strong>15×</strong>.
           </p>
           <p>
             I use AI to build faster, then run automated tests and security
