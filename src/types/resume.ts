@@ -20,6 +20,7 @@ export interface SkillCategory {
 export interface ExperienceItem {
   title: string
   company: string
+  overview: string
   period: string
   current: boolean
   bullets: string[]

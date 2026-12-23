@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405">
+  <defs>
+    <linearGradient id="lime" x2=".9" y2="1">
+      <stop stop-color="#eafab4"/><stop offset="1" stop-color="#bbdf61"/>
+    </linearGradient>
+    <linearGradient id="glass" x2=".7" y2="1">
+      <stop stop-color="white" stop-opacity=".6"/><stop offset=".8" stop-color="white" stop-opacity=".18"/><stop offset="1" stop-color="white" stop-opacity=".5"/>
+    </linearGradient>
+    <linearGradient id="panel" x2=".9" y2=".8">
+      <stop stop-color="#484d3d"/><stop offset="1" stop-color="#131612"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-100%" width="200%" height="300%"><feGaussianBlur stdDeviation="18"/></filter>
+    <pattern width="96" height="48" id="mesh" patternUnits="userSpaceOnUse">
+      <path d="M0 0l96 48m0-48L0 48" stroke="#859647" stroke-width=".7" opacity=".32"/>
+    </pattern>
+    <rect id="slab" transform="matrix(1 .5 -1 .5 360 62)" width="183" height="183" rx="18"/>
+  </defs>
+  <path fill="url(#lime)" d="M0 0h720v405H0z"/>
+  <path fill="url(#mesh)" d="M0 0h720v405H0z"/>
+  <use href="#slab" y="129" fill="#536526" opacity=".55" filter="url(#blur)"/>
+  <use href="#slab" y="107" fill="#161912"/>
+  <use href="#slab" y="98" fill="url(#panel)" stroke="#545e32" stroke-width="2"/>
+  <use href="#slab" y="58" fill="url(#glass)" stroke="#f9ffe2"/>
+  <use href="#slab" y="49" fill="url(#glass)" stroke="#fffff4" stroke-width="2"/>
+  <use href="#slab" y="10" fill="#141614"/>
+  <use href="#slab" fill="url(#panel)" stroke="#55594f" stroke-width="2"/>
+  <g transform="matrix(1 .5 -1 .5 360 62)">
+    <g fill="#d5f78a"><circle cx="18" cy="18" r="4"/><circle cx="31" cy="18" r="4"/><circle cx="44" cy="18" r="4"/></g>
+    <path d="M0 35h183" stroke="#63645b"/>
+    <rect x="16" y="50" width="42" height="117" rx="7" fill="#56584e"/>
+    <path d="M25 65h25m-25 12h18m-18 12h22m-22 12h11" stroke="#e2e7d3" stroke-width="4"/>
+    <rect x="71" y="50" width="95" height="53" rx="7" fill="#c1ed53"/>
+    <path d="m80 88 20-17 20 9 16-16 21 2" fill="none" stroke="#303526" stroke-width="4"/>
+    <g fill="#e5e9de"><rect x="71" y="116" width="42" height="51" rx="7"/><rect x="124" y="116" width="42" height="51" rx="7"/></g>
+  </g>
+</svg>

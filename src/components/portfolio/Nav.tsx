@@ -1,94 +1,74 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
+import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
-import { Button } from "@/components/ui/button"
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
-import strawhatLogo from "@/assets/strawhat.png"
-import { Moon, Sun } from "lucide-react"
-
-const SECTIONS = [
-  { id: "hero", label: "~" },
-  { id: "summary", label: "summary" },
-  { id: "skills", label: "skills" },
-  { id: "experience", label: "experience" },
-]
+import { resume } from "@/lib/resume"
 
 export function Nav() {
-  const [active, setActive] = useState("hero")
-  const [scrolled, setScrolled] = useState(false)
   const { theme, setTheme } = useTheme()
-  const observerRef = useRef<IntersectionObserver | null>(null)
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 20)
-    window.addEventListener("scroll", handleScroll, { passive: true })
-    return () => window.removeEventListener("scroll", handleScroll)
-  }, [])
-
-  useEffect(() => {
-    observerRef.current?.disconnect()
-    const obs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActive(entry.target.id)
-          }
-        }
-      },
-      { rootMargin: "-40% 0px -55% 0px" }
-    )
-    observerRef.current = obs
-    SECTIONS.forEach(({ id }) => {
-      const el = document.getElementById(id)
-      if (el) obs.observe(el)
-    })
-    return () => obs.disconnect()
-  }, [])
-
-  function toggleTheme() {
-    setTheme(theme === "dark" ? "light" : "dark")
-  }
-
+  const [open, setOpen] = useState(false)
+  const menuButton = useRef<HTMLButtonElement>(null)
+  const dark = theme === "dark"
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-200 ${scrolled
-        ? "border-b border-border bg-background/90 backdrop-blur-sm"
-        : "bg-transparent"
-        }`}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false)
+      }}
+      onKeyDown={(event) => {
+        if (open && event.key === "Escape") {
+          setOpen(false)
+          menuButton.current?.focus()
+        }
+      }}
     >
-      <nav className="max-w-4xl mx-auto px-4 h-12 flex items-center justify-between gap-4">
-        <img src={strawhatLogo} alt="logo" className="mr-2 w-12 h-12" />
-
-        <div className="hidden sm:flex items-center gap-4 font-mono text-xs">
-          {SECTIONS.filter((s) => s.id !== "hero").map((s) => (
-            <a
-              key={s.id}
-              href={`#${s.id}`}
-              className={`transition-colors duration-150 hover:text-foreground text-sm ${active === s.id ? "font-medium text-[var(--cli-orange)]" : "text-muted-foreground"
-                }`}
-            >
-              {s.label}
-            </a>
-          ))}
-        </div>
-
-        <Tooltip>
-          <TooltipTrigger asChild>
-            <Button
-              type="button"
-              variant="ghost"
-              size="sm"
-              onClick={toggleTheme}
-              className="shrink-0 font-mono text-sm gap-1.5 text-muted-foreground hover:text-foreground"
-            >
-              {theme === "dark" ? <Sun size={16} /> : <Moon size={16} />}
-              <span className="hidden sm:inline text-sm">{theme === "dark" ? "light" : "dark"}</span>
-            </Button>
-          </TooltipTrigger>
-          <TooltipContent side="bottom" className="font-mono text-xs">
-            Switch to {theme === "dark" ? "light" : "dark"} mode · or press D
-          </TooltipContent>
-        </Tooltip>
+      <a
+        href="#top"
+        aria-label="Shubham Tarade, home"
+        className="brand"
+        onClick={() => setOpen(false)}
+      >
+        <svg viewBox="0 0 60 34" width="51" height="30" aria-hidden="true">
+          <path
+            fill="currentColor"
+            d="M8 2h26l-3 7H12l-1 4h17l-4 14-5 4H0l2-7h16l1-4H2l3-15zm29 0h23l-2 7h-8l-6 22h-8l6-22h-8z"
+          />
+          <circle cx="53" cy="27" r="4.4" fill="var(--accent)" />
+        </svg>
+      </a>
+      <button
+        ref={menuButton}
+        className="icon menu"
+        aria-label="Navigation menu"
+        aria-expanded={open}
+        aria-controls="navigation"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? <X /> : <Menu />}
+      </button>
+      <nav
+        id="navigation"
+        className={open ? "expanded" : ""}
+        onClick={() => setOpen(false)}
+      >
+        <a href="#work">Work</a>
+        <a href="#experience">Experience</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
       </nav>
+      <a
+        className="pill resume"
+        href={resume.driveLink}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Résumé <ArrowUpRight size={16} />
+      </a>
+      <button
+        className="icon theme"
+        onClick={() => setTheme(dark ? "light" : "dark")}
+        aria-label={dark ? "Use light theme" : "Use dark theme"}
+      >
+        {dark ? <Sun /> : <Moon />}
+      </button>
     </header>
   )
 }

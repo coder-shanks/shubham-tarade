@@ -1,21 +1,20 @@
-# React + TypeScript + Vite + shadcn/ui
+# Shubham Tarade
 
-This is a template for a new Vite project with React, TypeScript and shadcn/ui.
+A React and TypeScript portfolio built with Vite.
 
-## Adding components
+## Local development
 
-To add components to your app, run the following command:
-
-```bash
-npx shadcn@latest add button
+```sh
+pnpm install --frozen-lockfile
+pnpm dev --port 5182 --strictPort
 ```
 
-This will place the ui components in the `src/components` directory.
+Run `pnpm lint` and `pnpm build` before publishing. The latter checks TypeScript and writes the static site to `dist/`.
 
-## Using components
+## Content
 
-To use the components in your app, import them as follows:
-
-```tsx
-import { Button } from "@/components/ui/button"
-```
+- Edit career information, contact links and the résumé URL in `src/data/resume.json`. The introduction counts completed years since August 2017.
+- Edit project notes, display order and game URLs in `src/data/work.ts`. A project’s slug also gives its shareable link, such as `/#work/globant`.
+- The three views of Sagarwadi are captures from Konkan Summer. The Ginja Ninja cover uses the game’s title artwork. Both games open separately. Their engines and audio stay out of the portfolio bundle.
+- The two professional illustrations are conceptual. The arcade controller and artwork for the case studies are SVGs in `public/`.
+- Geist comes from Fontsource. The handwritten label uses Kalam, distributed with its license in `public/fonts/`.

@@ -119,6 +119,7 @@
     {
       "title": "Senior Full Stack Developer",
       "company": "Globant",
+      "overview": "I lead frontend architecture and delivery for an enterprise platform. I’ve trained more than 300 people on the platform and mentored engineers through design reviews.",
       "period": "May 2022 - Present",
       "current": true,
       "bullets": [
@@ -142,6 +143,7 @@
     {
       "title": "Frontend Developer",
       "company": "RedBrick AI (YC W22)",
+      "overview": "I owned the product UI as the primary frontend engineer, working with the UX team each week and building shared components in React and TypeScript.",
       "period": "August 2021 - May 2022",
       "current": false,
       "bullets": [
@@ -154,6 +156,7 @@
     {
       "title": "Software Developer",
       "company": "Siemens Advanta",
+      "overview": "I built an Angular dashboard for project metrics, contributed to ng-apexcharts and connected automated tests to our delivery pipelines.",
       "period": "January 2019 - August 2021",
       "current": false,
       "bullets": [
@@ -173,6 +176,7 @@
     {
       "title": "Assistant System Engineer",
       "company": "Tata Consultancy Services",
+      "overview": "I started in database operations, managing about 3,000 SQL Server instances worldwide and handling backups, recovery and migrations.",
       "period": "August 2017 - December 2018",
       "current": false,
       "bullets": [
