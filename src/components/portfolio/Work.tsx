@@ -14,20 +14,34 @@ const scenes = [
   { name: "Dusk", slug: "dusk", icon: Moon },
 ]
 
-function Artwork({ project }: { project: Project }) {
-  const [hour, setHour] = useState(0)
+interface Clock {
+  hour: number
+  onHour: (hour: number) => void
+}
+
+function Artwork({
+  project,
+  card = false,
+  hour,
+  onHour,
+}: { project: Project; card?: boolean } & Clock) {
   const village = project.slug === "konkan-summer"
-  const src = village ? `/work/${scenes[hour].slug}.jpg` : project.image
   return (
-    <div className="art">
-      <img
-        src={src}
-        alt={
-          village
-            ? `Sagarwadi at ${scenes[hour].name.toLowerCase()}`
-            : project.alt
-        }
-      />
+    <div className="art" data-project={card ? project.slug : undefined}>
+      {village ? (
+        <div className="scenes">
+          {scenes.map(({ name, slug }, index) => (
+            <img
+              key={slug}
+              src={`/work/${slug}.jpg`}
+              className={index === hour ? "showing" : undefined}
+              alt={index === hour ? `Sagarwadi at ${name.toLowerCase()}` : ""}
+            />
+          ))}
+        </div>
+      ) : (
+        <img src={project.image} alt={project.alt} />
+      )}
       {village && (
         <div className="hours" role="group" aria-label="Time of day">
           {scenes.map(({ name, icon: Icon }, index) => (
@@ -36,7 +50,7 @@ function Artwork({ project }: { project: Project }) {
               title={name}
               aria-label={name}
               aria-pressed={index === hour}
-              onClick={() => setHour(index)}
+              onClick={() => onHour(index)}
             >
               <Icon size={16} />
             </button>
@@ -47,7 +61,20 @@ function Artwork({ project }: { project: Project }) {
   )
 }
 
-function PlayLink({ project }: { project: Project }) {
+function LiveLink({ project }: { project: Project }) {
+  if (project.site)
+    return (
+      <a
+        className="pill play"
+        href={project.site}
+        aria-label={`Try ${project.title} in a new tab`}
+        target="_blank"
+        rel="noreferrer"
+      >
+        Try it <ArrowUpRight size={14} />
+      </a>
+    )
+  if (!project.play) return null
   return (
     <a
       className="pill play"
@@ -61,7 +88,11 @@ function PlayLink({ project }: { project: Project }) {
   )
 }
 
-export function Work({ onSelect }: { onSelect: (project: Project) => void }) {
+export function Work({
+  onSelect,
+  hour,
+  onHour,
+}: { onSelect: (project: Project) => void } & Clock) {
   const [filter, setFilter] = useState<keyof typeof filters>("All")
   return (
     <section id="work">
@@ -82,7 +113,7 @@ export function Work({ onSelect }: { onSelect: (project: Project) => void }) {
       <div className="grid">
         {filters[filter].map((project) => (
           <article key={project.slug}>
-            <Artwork project={project} />
+            <Artwork project={project} card hour={hour} onHour={onHour} />
             <div className="card-title">
               <h3>
                 <a
@@ -105,7 +136,7 @@ export function Work({ onSelect }: { onSelect: (project: Project) => void }) {
                   <ArrowUpRight size={20} />
                 </a>
               </h3>
-              {project.play && <PlayLink project={project} />}
+              <LiveLink project={project} />
             </div>
             <p>{project.description}</p>
             <ul className="stack">
@@ -123,10 +154,12 @@ export function Work({ onSelect }: { onSelect: (project: Project) => void }) {
 export function WorkDialog({
   selected,
   onClose,
+  hour,
+  onHour,
 }: {
   selected: Project
   onClose: () => void
-}) {
+} & Clock) {
   const ref = useRef<HTMLDialogElement>(null)
   useLayoutEffect(() => {
     const dialog = ref.current!
@@ -152,14 +185,14 @@ export function WorkDialog({
             <X />
           </button>
         </div>
-        <Artwork project={selected} />
+        <Artwork project={selected} hour={hour} onHour={onHour} />
         <div className="card-title">
           <ul className="stack">
             {selected.stack.map((item) => (
               <li key={item}>{item}</li>
             ))}
           </ul>
-          {selected.play && <PlayLink project={selected} />}
+          <LiveLink project={selected} />
         </div>
         {selected.notes.map(([heading, text]) => (
           <div className="note" key={heading}>

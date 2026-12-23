@@ -7,6 +7,7 @@ interface Project {
   stack: string[]
   notes: [string, string][]
   play?: string
+  site?: string
 }
 
 export const products: Project[] = [
@@ -118,6 +119,7 @@ export const tools: Project[] = [
     description:
       "I built a ranking board for live streams. Viewers vote from their phones, and the host can move each item to its winning tier.",
     stack: ["React", "TypeScript", "NestJS"],
+    site: "https://tier-list-maker-live-web.vercel.app",
     notes: [
       [
         "Ranking on a touchscreen",
@@ -141,6 +143,7 @@ export const tools: Project[] = [
     description:
       "I built a browser tool that removes sensitive details from PDFs and screenshots without uploading the files. It also checks for text hidden under black boxes.",
     stack: ["Astro", "Preact", "PDF.js"],
+    site: "https://pii-redactor.strawhatss.workers.dev",
     notes: [
       [
         "Why a black box can leak text",

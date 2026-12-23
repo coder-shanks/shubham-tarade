@@ -6,6 +6,7 @@ import { Work, WorkDialog } from "@/components/portfolio/Work"
 import { Stack } from "@/components/portfolio/Stack"
 import { Experience } from "@/components/portfolio/Experience"
 import { projects, type Project } from "@/data/work"
+import { closeProject, openProject } from "@/lib/project-transition"
 
 function currentProject() {
   return (
@@ -17,11 +18,19 @@ function currentProject() {
 
 export default function App() {
   const [selected, setSelected] = useState(currentProject)
+  const [hour, setHour] = useState(0)
   useEffect(() => {
-    const sync = () => setSelected(currentProject())
-    window.addEventListener("hashchange", sync)
-    return () => window.removeEventListener("hashchange", sync)
-  }, [])
+    const sync = (event: PopStateEvent) => {
+      const next = currentProject()
+      const update = () => setSelected(next)
+      // The browser may already have animated a back or forward swipe.
+      if (next === selected || event.hasUAVisualTransition) update()
+      else if (next) openProject(next.slug, update)
+      else closeProject(selected?.slug, update)
+    }
+    window.addEventListener("popstate", sync)
+    return () => window.removeEventListener("popstate", sync)
+  }, [selected])
 
   function showProject(project: Project) {
     window.history.pushState(
@@ -29,7 +38,7 @@ export default function App() {
       "",
       "#work/" + project.slug
     )
-    setSelected(project)
+    openProject(project.slug, () => setSelected(project))
   }
 
   function closeDialog() {
@@ -38,8 +47,10 @@ export default function App() {
       return
     }
     window.history.replaceState(null, "", "#work")
-    document.getElementById("work")?.scrollIntoView()
-    setSelected(null)
+    closeProject(undefined, () => {
+      setSelected(null)
+      document.getElementById("work")?.scrollIntoView({ behavior: "instant" })
+    })
   }
   return (
     <div id="top">
@@ -47,18 +58,27 @@ export default function App() {
         Skip to experience
       </a>
       <Nav />
-      <main>
-        <Hero />
-        <Experience />
-        <Work onSelect={showProject} />
-        <Stack />
-      </main>
-      <footer>
-        <a className="inline" href="#top">
-          Back to top <ArrowUp size={16} />
-        </a>
-      </footer>
-      {selected && <WorkDialog selected={selected} onClose={closeDialog} />}
+      <div className="page">
+        <main>
+          <Hero />
+          <Experience />
+          <Work onSelect={showProject} hour={hour} onHour={setHour} />
+          <Stack />
+        </main>
+        <footer>
+          <a className="inline" href="#top">
+            Back to top <ArrowUp size={16} />
+          </a>
+        </footer>
+      </div>
+      {selected && (
+        <WorkDialog
+          selected={selected}
+          onClose={closeDialog}
+          hour={hour}
+          onHour={setHour}
+        />
+      )}
     </div>
   )
 }

@@ -12,7 +12,10 @@
   font-synthesis: none;
   -webkit-font-smoothing: antialiased;
   scroll-behavior: smooth;
-  scroll-padding-top: 32px;
+  --page: min(84%, 1110px);
+  --header: 72px;
+  scroll-padding-top: var(--header);
+  scrollbar-gutter: stable;
 }
 :root.dark {
   color-scheme: dark;
@@ -33,6 +36,9 @@ h3,
 p,
 ul {
   margin: 0;
+}
+body {
+  background: var(--paper);
 }
 button,
 a {
@@ -75,8 +81,8 @@ img {
 svg {
   flex-shrink: 0;
 }
-#top {
-  width: min(84%, 1110px);
+.page {
+  width: var(--page);
   margin: auto;
 }
 .skip {
@@ -84,7 +90,7 @@ svg {
   top: -100px;
   padding: 12px;
   background: var(--paper);
-  z-index: 5;
+  z-index: 11;
 }
 .skip:focus {
   top: 0;
@@ -106,11 +112,49 @@ nav,
   align-items: center;
 }
 header {
-  height: 94px;
-  position: relative;
+  height: var(--header);
+  padding-inline: calc((100% - var(--page)) / 2);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  overflow-x: clip;
+  background: var(--paper);
+  border-bottom: 1px solid transparent;
+  transition: border-color 0.2s;
   font-size: 15px;
   font-weight: 500;
   letter-spacing: -0.02em;
+}
+header.past-hero {
+  border-color: var(--line);
+}
+.menu-contact {
+  display: none;
+}
+header .header-contact {
+  width: 116px;
+  margin: 0 0 0 12px;
+  padding: 9px 0;
+  font-size: 14px;
+}
+/* The links sit 128px to the right until the contact button joins them. */
+@media (min-width: 761px) {
+  header > :not(.brand) {
+    transform: translateX(128px);
+    transition:
+      transform 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+      opacity 0.2s,
+      visibility 0.2s,
+      color 0.2s,
+      background 0.2s;
+  }
+  header.past-hero > :not(.brand) {
+    transform: none;
+  }
+  header:not(.past-hero) > .header-contact {
+    opacity: 0;
+    visibility: hidden;
+  }
 }
 .brand {
   margin-right: auto;
@@ -166,7 +210,7 @@ nav a:hover,
   grid-template-columns: 55% 1fr;
   gap: 4%;
   align-items: center;
-  padding: clamp(60px, 6vw, 90px) 0 clamp(68px, 7vw, 102px);
+  padding: clamp(82px, calc(6vw + 22px), 112px) 0 clamp(68px, 7vw, 102px);
 }
 .status {
   gap: 10px;
@@ -307,6 +351,32 @@ article {
   object-position: center 70%;
   transition: transform 0.5s cubic-bezier(0.22, 0.68, 0.32, 1);
 }
+.scenes {
+  position: relative;
+  isolation: isolate;
+}
+/* The new scene fades in on top while the old one holds underneath. */
+.scenes img {
+  opacity: 0;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.68, 0.32, 1),
+    opacity 0s 0.5s;
+}
+.scenes img + img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+}
+.scenes .showing {
+  z-index: 1;
+  opacity: 1;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 0.68, 0.32, 1),
+    opacity 0.5s ease;
+}
+.scenes img:first-child {
+  position: relative;
+}
 .art img[src$=".avif"] {
   aspect-ratio: 8/5;
   object-position: top;
@@ -367,6 +437,11 @@ article:has(.read:hover) .art img:not([src$=".avif"]) {
   padding: 9px;
   border-radius: 50%;
 }
+@media (pointer: coarse) {
+  .hours button {
+    padding: 14px;
+  }
+}
 .hours button:hover {
   background: #ffffff40;
 }
@@ -393,9 +468,9 @@ article p {
   font-size: 13px;
   font-weight: 500;
 }
-.stack li + li::before {
+.stack li:not(:last-child)::after {
   content: "·";
-  margin-right: 10px;
+  margin-left: 10px;
 }
 
 .order {
@@ -580,8 +655,38 @@ footer {
 footer a {
   padding: 8px 0;
 }
+dialog {
+  view-transition-name: project-dialog;
+}
+dialog .art {
+  view-transition-name: project-art;
+}
+::view-transition {
+  pointer-events: none;
+}
+::view-transition-group(project-art) {
+  overflow: clip;
+  border-radius: 17px;
+  z-index: 1;
+  animation-duration: 0.35s;
+  animation-timing-function: cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-new(project-dialog) {
+  animation: dialog-in 0.35s cubic-bezier(0.32, 0.72, 0, 1);
+}
+::view-transition-old(project-dialog) {
+  animation: dialog-in 0.2s ease-in reverse both;
+}
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+}
 html:has(dialog[open]) {
   overflow: hidden;
+  /* Matches the backdrop in the empty scrollbar gutter. */
+  background: color-mix(in srgb, var(--paper), #10100f 50%);
 }
 dialog {
   width: min(94%, 640px);
@@ -629,8 +734,8 @@ dialog .stack {
   margin-bottom: 9px;
 }
 @media (max-width: 980px) {
-  #top {
-    width: 89%;
+  :root {
+    --page: 89%;
   }
   .grid {
     gap: 44px 20px;
@@ -639,7 +744,7 @@ dialog .stack {
     gap: 22px;
   }
   .hero {
-    padding: 48px 0 68px;
+    padding: 70px 0 68px;
     grid-template-columns: 52% 1fr;
   }
   h1 {
@@ -662,8 +767,14 @@ dialog .stack {
   }
 }
 @media (max-width: 760px) {
-  header {
-    height: 78px;
+  :root {
+    --header: 64px;
+  }
+  .header-contact {
+    display: none;
+  }
+  .menu-contact {
+    display: block;
   }
   .brand img {
     width: 42px;
@@ -685,8 +796,8 @@ dialog .stack {
     position: absolute;
     display: flex;
     top: 96%;
-    left: 0;
-    right: 0;
+    left: 5.5%;
+    right: 5.5%;
     border: 1px solid var(--line);
     background: var(--paper);
     border-radius: 16px;
@@ -702,7 +813,7 @@ dialog .stack {
   }
   .hero {
     grid-template-columns: 1fr;
-    padding: 38px 0 45px;
+    padding: 52px 0 45px;
     gap: 19px;
   }
   h1 {
