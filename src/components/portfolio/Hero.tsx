@@ -18,8 +18,9 @@ export function Hero() {
       <div>
         <p className="intro">
           I’ve worked in software for {years}+ years. At{" "}
-          <strong>Globant</strong>, I lead frontend architecture for a platform
-          used by <strong>100,000+ people</strong>.
+          <strong>Globant</strong>, I lead frontend architecture for a{" "}
+          <strong>Deloitte</strong> platform used by{" "}
+          <strong>100,000+ people</strong>.
         </p>
         <div className="actions" id="contact">
           <a className="pill primary" href={`mailto:${resume.contact.email}`}>

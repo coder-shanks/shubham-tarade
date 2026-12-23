@@ -26,7 +26,7 @@ export function Nav() {
         className="brand"
         onClick={() => setOpen(false)}
       >
-        <img src="/shubham-tarade.png" width="44" height="44" alt="" />
+        <img src="/code.svg" width="44" height="44" alt="" />
       </a>
       <button
         ref={menuButton}
@@ -45,7 +45,7 @@ export function Nav() {
       >
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
-        <a href="#about">About</a>
+        <a href="#stack">Stack</a>
       </nav>
       <a
         className="pill resume"

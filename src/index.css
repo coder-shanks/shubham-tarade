@@ -114,7 +114,7 @@ header {
 }
 .brand {
   margin-right: auto;
-  border-radius: 50%;
+  border-radius: 25%;
 }
 .brand img {
   width: 44px;
@@ -209,8 +209,7 @@ h1 span {
 .intro,
 article p,
 .note p,
-.job p,
-#about p {
+.job p {
   color: var(--muted);
   line-height: 1.62;
   letter-spacing: -0.012em;
@@ -251,8 +250,8 @@ strong {
   transform: translateY(-2px);
 }
 #work,
-#experience,
-#about {
+#stack,
+#experience {
   border-top: 1px solid var(--line);
   padding: 44px 0 88px;
 }
@@ -306,6 +305,10 @@ article {
   object-position: center 70%;
   transition: transform 0.5s cubic-bezier(0.22, 0.68, 0.32, 1);
 }
+.art img[src$=".avif"] {
+  aspect-ratio: 8/5;
+  object-position: top;
+}
 .art::after {
   content: "";
   position: absolute;
@@ -340,7 +343,7 @@ h3 {
   inset: 0;
   border-radius: 16px;
 }
-article:has(.read:hover) .art img {
+article:has(.read:hover) .art img:not([src$=".avif"]) {
   transform: scale(1.035);
 }
 .hours,
@@ -392,35 +395,184 @@ article p {
   content: "·";
   margin-right: 10px;
 }
-#experience h2 {
-  margin-bottom: 15px;
+
+.order {
+  font-size: 14px;
+  padding: 9px 15px;
+  min-width: 132px;
 }
-.job,
-#about {
-  display: grid;
-  grid-template-columns: 36% 1fr;
+#timeline {
+  list-style: none;
+  padding: 0;
+  margin: 48px 0 0;
 }
 .job {
-  padding: 27px 0;
+  --marker: 104px;
+  --mark-height: 59px;
+  position: relative;
+  display: grid;
+  grid-template-columns: 29% var(--marker) minmax(0, 1fr);
+  gap: 0 clamp(18px, 2.6vw, 40px);
 }
-.job + .job {
+.job:not(:last-child) {
+  padding-bottom: 58px;
+}
+.job-meta h3 {
+  line-height: 1.23;
+  font-size: clamp(21px, 1.9vw, 25px);
+}
+.job-meta p {
+  color: var(--ink);
+  font-size: 16px;
+  font-weight: 475;
+  margin: 6px 0;
+}
+.job-meta span {
+  font-size: 14px;
+  color: var(--muted);
+}
+.current::before {
+  content: "";
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-right: 7px;
+  vertical-align: 2px;
+  background: var(--dot);
+  border-radius: 50%;
+}
+.rail {
+  display: flex;
+  justify-content: center;
+}
+.job:not(:last-child) .rail::after {
+  content: "";
+  position: absolute;
+  top: var(--mark-height);
+  bottom: 0;
+  width: 2px;
+  background: var(--line);
+}
+.milestone {
+  display: grid;
+  place-items: center;
+  width: var(--marker);
+  height: var(--mark-height);
+  padding: 10px;
+  border-radius: 15px;
+  border: 1px solid #0001;
+  background: white;
+  box-shadow:
+    0 4px 8px #11111108,
+    0 1px 1px #1111110f;
+}
+.milestone img {
+  min-width: 0;
+  height: 100%;
+  max-height: calc(var(--mark-height) - 22px);
+  object-fit: contain;
+}
+.milestone:has(img[src$="siemens.svg"]) {
+  background: #006e70;
+}
+.job-meta .client {
+  font-size: 15px;
+  margin: -2px 0 7px;
+  color: var(--muted);
+}
+.contribution {
+  margin-top: 8px;
+}
+.job-story {
+  max-width: 65ch;
+}
+.job-story > p {
+  color: var(--ink);
+}
+.recognition {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+.recognition svg {
+  align-self: flex-start;
+  margin-top: 3px;
+  color: #bc801a;
+}
+.growth svg {
+  color: var(--dot);
+}
+.recognition strong {
+  font-weight: 600;
+}
+#stack h2 {
+  margin-bottom: 32px;
+}
+.toolkit {
+  margin: 0;
+  padding: 4px clamp(20px, 3vw, 38px);
+  border-radius: 21px;
+  background: var(--soft);
+}
+.toolkit > div {
+  display: grid;
+  grid-template-columns: 22% 1fr;
+  align-items: baseline;
+  gap: 15px;
+  padding: 23px 0;
+}
+.toolkit > div + div {
   border-top: 1px solid var(--line);
 }
-.job h3,
-.job h4 {
-  font-size: 19px;
-  margin: 0 0 8px;
-  letter-spacing: -0.028em;
-  line-height: 1.4;
+.toolkit dt {
+  font-size: 17px;
   font-weight: 570;
+  letter-spacing: -0.025em;
 }
-.job > div:first-child p {
+.toolkit dd {
+  margin: 0;
+}
+.toolkit ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+.toolkit li {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
   font-size: 14px;
+  font-weight: 490;
+  letter-spacing: -0.012em;
+  padding: 8px 12px;
+  border-radius: 9px;
+  background: var(--paper);
+  box-shadow: 0 1px 2px #0000000c;
 }
-#about p {
-  font-size: 18px;
-  margin-bottom: 18px;
+.education {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  line-height: 1.5;
 }
+.education p {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 15px;
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .milestone {
+    transition: transform 0.25s ease;
+  }
+  .job:hover .milestone {
+    transform: translateY(-3px) rotate(-5deg);
+  }
+}
+
 .inline {
   width: fit-content;
   gap: 5px;
@@ -578,7 +730,7 @@ dialog .stack {
     max-width: 34em;
   }
   #work,
-  #about,
+  #stack,
   #experience {
     padding: 32px 0 50px;
   }
@@ -599,27 +751,70 @@ dialog .stack {
   .note p {
     font-size: 15px;
   }
-  #about {
-    grid-template-columns: 1fr;
-    gap: 24px;
+
+  .order {
+    min-width: 0;
+    padding: 8px 11px;
+    font-size: 13px;
+    gap: 5px;
   }
-  #about p {
-    font-size: 16px;
+  #timeline {
+    margin-top: 33px;
   }
   .job {
+    --marker: 74px;
+    --mark-height: 46px;
+    grid-template-columns: var(--marker) minmax(0, 1fr);
+    gap: 14px 13px;
+  }
+  .job:not(:last-child) {
+    padding-bottom: 39px;
+  }
+  .rail {
+    grid-row: 1 / 3;
+    grid-column: 1;
+  }
+  .milestone {
+    padding: 6px;
+    border-radius: 14px;
+  }
+  .job-meta p {
+    margin: 4px 0;
+  }
+  .job-meta span {
+    font-size: 13px;
+  }
+  .job-story {
+    grid-column: 2;
+  }
+  .recognition p {
+    font-size: 14px;
+  }
+  #stack h2 {
+    margin-bottom: 25px;
+  }
+  .toolkit {
+    padding: 0 16px;
+    border-radius: 15px;
+  }
+  .toolkit > div {
     grid-template-columns: 1fr;
-    gap: 10px;
-    padding: 22px 0;
+    gap: 12px;
+    padding: 19px 0;
   }
-  .job h3 {
-    margin: 0 0 2px;
+  .toolkit li {
+    font-size: 13px;
+    padding: 8px 10px;
+    gap: 6px;
   }
-  .job h4 {
-    font-size: 16px;
-    margin-bottom: 5px;
+  .toolkit ul {
+    gap: 7px;
   }
-  #experience h2 {
-    margin-bottom: 8px;
+  .education {
+    font-size: 15px;
+  }
+  .education p {
+    font-size: 14px;
   }
   .dialog-content {
     padding: 0 16px 24px;
@@ -636,6 +831,28 @@ dialog .stack {
   }
 }
 @media (max-width: 560px) {
+  .job {
+    --marker: 66px;
+    --mark-height: 42px;
+  }
+  .job-meta h3 {
+    font-size: 19px;
+  }
+  .job-meta .client {
+    font-size: 14px;
+    margin-top: 0;
+  }
+  .job-meta span {
+    font-size: 12px;
+  }
+  .job-meta p {
+    line-height: 1.4;
+  }
+  .milestone {
+    padding: 5px;
+    border-radius: 11px;
+  }
+
   #work .section-top {
     align-items: flex-start;
     flex-direction: column;

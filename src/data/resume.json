@@ -11,7 +11,7 @@
     "github": "https://github.com/coder-shanks",
     "blog": "https://fullyunderstood.com/"
   },
-  "summary": "I have 9+ years of experience in software. At Globant, I lead frontend architecture for a platform used by more than 100,000 people. I build interfaces with React, TypeScript and Angular.",
+  "summary": "I have 9+ years in software. Since joining Globant in May 2022, I’ve worked on projects for Deloitte. I lead frontend architecture for a platform used by over 100,000 people.",
   "skills": [
     {
       "category": "Frontend",
@@ -88,7 +88,7 @@
     {
       "title": "Senior Full Stack Developer",
       "company": "Globant",
-      "overview": "I designed a registry that lets teams add applications and control access. I also trained over 300 colleagues to use the platform and mentored engineers through design reviews.",
+      "overview": "I lead frontend architecture and delivery for a platform used by over 100,000 people. I designed its service registry, trained more than 300 colleagues and mentored engineers through design reviews.",
       "period": "May 2022 – Present",
       "current": true,
       "bullets": [
@@ -101,29 +101,33 @@
       ],
       "achievements": [
         {
-          "count": "3x",
+          "count": 3,
           "title": "Spot Awards",
-          "description": "Helped take the product from its first working version to market within a year."
+          "description": "for helping launch the product within a year of its first working version."
         }
       ],
-      "cvBullets": 5
+      "cvBullets": 5,
+      "client": "Deloitte",
+      "logo": "/companies/globant.svg"
     },
     {
       "title": "Frontend Developer",
       "company": "RedBrick AI (YC W22)",
-      "overview": "I met with designers each week to review new screens, then built them in React and TypeScript and connected them to the GraphQL API.",
+      "overview": "As the primary frontend engineer, I worked with designers each week to build screens in React and TypeScript. I connected them to GraphQL and built a component library the team reused across the product.",
       "period": "August 2021 – May 2022",
       "current": false,
       "bullets": [
         "As the primary frontend engineer, worked with designers each week to build React screens in TypeScript and connect them to the GraphQL API.",
         "Built a shared component library so the team could reuse interactions across screens."
       ],
-      "cvBullets": 2
+      "cvBullets": 2,
+      "companyResult": "RedBrick AI’s revenue grew 15× in four months while I worked there.",
+      "logo": "/companies/redbrick.png"
     },
     {
       "title": "Software Developer",
       "company": "Siemens Advanta",
-      "overview": "I built a dashboard for tracking project metrics and connected automated tests to the team’s release process.",
+      "overview": "I built an Angular dashboard for project metrics and contributed to ng-apexcharts, the open-source charting library behind it. I also integrated APIs and set up automated tests with NUnit, SpecFlow and Jenkins.",
       "period": "January 2019 – August 2021",
       "current": false,
       "bullets": [
@@ -133,17 +137,22 @@
       ],
       "achievements": [
         {
-          "count": "1x",
+          "count": 1,
           "title": "Spot Award",
-          "description": "Took a feature from proof of concept to release."
+          "description": "for taking a feature from proof of concept to release."
         }
       ],
-      "cvBullets": 2
+      "cvBullets": 2,
+      "openSource": {
+        "name": "ng-apexcharts",
+        "url": "https://github.com/apexcharts/ng-apexcharts"
+      },
+      "logo": "/companies/siemens.svg"
     },
     {
       "title": "Assistant System Engineer",
       "company": "Tata Consultancy Services",
-      "overview": "I managed about 3,000 SQL Server instances worldwide, handled backups and recovery, and helped migrate and upgrade more than 1,000 servers.",
+      "overview": "I managed around 3,000 SQL Server instances worldwide for a market research company, handling installations, backups and recovery.",
       "period": "August 2017 – December 2018",
       "current": false,
       "bullets": [
@@ -152,12 +161,13 @@
       ],
       "achievements": [
         {
-          "count": "2x",
+          "count": 2,
           "title": "Spot Awards",
-          "description": "Helped migrate and upgrade more than 1,000 database servers."
+          "description": "for helping migrate and upgrade over 1,000 database servers."
         }
       ],
-      "cvBullets": 1
+      "cvBullets": 1,
+      "logo": "/companies/tcs.svg"
     }
   ],
   "education": {

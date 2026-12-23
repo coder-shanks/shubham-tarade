@@ -1,5 +1,7 @@
 interface Project {
   slug: string
+  image: string
+  alt: string
   title: string
   description: string
   stack: string[]
@@ -10,14 +12,16 @@ interface Project {
 export const products: Project[] = [
   {
     slug: "globant",
-    title: "Frontend platform at Globant",
+    image: "/work/globant.svg",
+    alt: "",
+    title: "Frontend platform for Deloitte",
     description:
-      "I built tools for managing workspaces and access. They helped automate infrastructure setup and cut DevOps overhead by about 40%.",
+      "At Globant, I built tools for managing workspaces and access for Deloitte. They helped automate infrastructure setup and cut DevOps overhead by about 40%.",
     stack: ["Micro-frontends", "Service registry", "Analytics"],
     notes: [
       [
         "Adding an application",
-        "Different teams built the applications on our platform. I designed a central registry where teams could register a service and control who could use it.",
+        "Since joining Globant in May 2022, I’ve worked on projects for Deloitte. Different teams built the applications on Deloitte’s platform. I designed a central registry where teams could register a service and control who could use it.",
       ],
       [
         "Automating setup",
@@ -31,6 +35,8 @@ export const products: Project[] = [
   },
   {
     slug: "redbrick",
+    image: "/work/redbrick.svg",
+    alt: "",
     title: "Product UI at RedBrick AI",
     description:
       "As the primary frontend engineer, I built the React interface and a library of components the team could reuse across screens.",
@@ -51,6 +57,8 @@ export const products: Project[] = [
 export const games: Project[] = [
   {
     slug: "konkan-summer",
+    image: "/work/konkan-summer.jpg",
+    alt: "A village on the Konkan coast",
     title: "Konkan Summer",
     description:
       "I built a 3D village on the Konkan coast and packed its models, lighting and sound into one HTML file that works offline.",
@@ -73,6 +81,8 @@ export const games: Project[] = [
   },
   {
     slug: "ginja-ninja",
+    image: "/work/ginja-ninja.jpg",
+    alt: "A ninja swinging above rooftops at sunset",
     title: "Ginja Ninja",
     description:
       "I recreated the feel of a cable TV game with an on-screen remote, a grappling hook and an optional 50 ms input delay.",
@@ -98,6 +108,8 @@ export const games: Project[] = [
 export const tools: Project[] = [
   {
     slug: "tier-list-maker",
+    image: "/work/tier-list-maker.avif",
+    alt: "Live Tier List Studio with options to create a list or explore templates",
     title: "Tier List Maker",
     description:
       "I built a ranking board for live streams. Viewers vote from their phones, and the host can move each item to its winning tier.",
@@ -119,6 +131,8 @@ export const tools: Project[] = [
   },
   {
     slug: "redact-privately",
+    image: "/work/redact-privately.avif",
+    alt: "Redact Privately with the upload area and sample documents",
     title: "Redact Privately",
     description:
       "I built a browser tool that removes sensitive details from PDFs and screenshots without uploading the files. It also checks for text hidden under black boxes.",

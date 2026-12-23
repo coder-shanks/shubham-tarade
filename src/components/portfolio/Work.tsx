@@ -17,12 +17,16 @@ const scenes = [
 function Artwork({ project }: { project: Project }) {
   const [hour, setHour] = useState(0)
   const village = project.slug === "konkan-summer"
-  const slug = village ? scenes[hour].slug : project.slug
+  const src = village ? `/work/${scenes[hour].slug}.jpg` : project.image
   return (
     <div className="art">
       <img
-        src={`/work/${slug}.${project.play ? "jpg" : "svg"}`}
-        alt={village ? `Sagarwadi at ${scenes[hour].name.toLowerCase()}` : ""}
+        src={src}
+        alt={
+          village
+            ? `Sagarwadi at ${scenes[hour].name.toLowerCase()}`
+            : project.alt
+        }
       />
       {village && (
         <div className="hours" role="group" aria-label="Time of day">
