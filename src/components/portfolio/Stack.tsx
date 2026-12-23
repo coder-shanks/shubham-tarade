@@ -1,4 +1,3 @@
-import { GraduationCap } from "lucide-react"
 import { FaAws, FaDatabase } from "react-icons/fa"
 import {
   SiAngular,
@@ -17,7 +16,6 @@ import {
   SiTypescript,
 } from "react-icons/si"
 import { TbTestPipe } from "react-icons/tb"
-import { resume } from "@/lib/resume"
 
 const groups = [
   {
@@ -55,10 +53,9 @@ const groups = [
 ] as const
 
 export function Stack() {
-  const { education } = resume
   return (
     <section id="stack" aria-labelledby="stack-title">
-      <h2 id="stack-title">Stack &amp; education</h2>
+      <h2 id="stack-title">Tech stack</h2>
       <dl className="toolkit">
         {groups.map((group) => (
           <div key={group.name}>
@@ -75,18 +72,6 @@ export function Stack() {
             </dd>
           </div>
         ))}
-        <div>
-          <dt>Education</dt>
-          <dd className="education">
-            <GraduationCap size={23} aria-hidden="true" />
-            <div>
-              {education.degree}
-              <p>
-                {education.school} · {education.period}
-              </p>
-            </div>
-          </dd>
-        </div>
       </dl>
     </section>
   )

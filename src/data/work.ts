@@ -14,14 +14,14 @@ export const products: Project[] = [
     slug: "globant",
     image: "/work/globant.svg",
     alt: "",
-    title: "App Store v2 for Deloitte",
+    title: "Frontend engineering for Deloitte",
     description:
       "I led frontend development for a platform where teams add applications, manage access and track how people use each feature.",
     stack: ["Micro-frontends", "Service registry", "Analytics"],
     notes: [
       [
         "Bringing applications together",
-        "I’ve worked on Deloitte projects since joining Globant in May 2022. For App Store v2, I designed a micro-frontend architecture so teams could bring their applications into one platform. I helped design and roll out the shared registry for services, assets and access permissions.",
+        "I’ve worked on Deloitte projects since joining Globant in May 2022. I designed a micro-frontend architecture so teams could bring their applications into one platform. I helped design and roll out the shared registry for services, assets and access permissions.",
       ],
       [
         "Automating setup",

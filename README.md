@@ -13,7 +13,7 @@ Run `pnpm lint` and `pnpm build` before publishing. The build checks TypeScript 
 
 ## Content
 
-- Edit the profile, career history, education and contact details in `src/data/resume.json`. The website counts completed years since August 2017.
+- Edit the profile, career history and contact details in `src/data/resume.json`. The website counts completed years since August 2017.
 - The Résumé button opens the Canva PDF on Google Drive. Update `cv` in `src/data/resume.json` if the share link changes.
 - Edit the portfolio project notes, display order and game URLs in `src/data/work.ts`. Each project has a shareable link, such as `/#work/globant`.
 - The three views of Sagarwadi are captures from Konkan Summer. The Ginja Ninja cover uses the game’s title artwork. Both games open separately. Tier List Maker and Redact Privately use screenshots. The two enterprise illustrations are conceptual.

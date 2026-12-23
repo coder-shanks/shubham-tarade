@@ -553,17 +553,6 @@ article p {
   background: var(--paper);
   box-shadow: 0 1px 2px #0000000c;
 }
-.education {
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.5;
-}
-.education p {
-  margin-top: 5px;
-  color: var(--muted);
-  font-size: 15px;
-}
 @media (prefers-reduced-motion: no-preference) and (hover: hover) {
   .milestone {
     transition: transform 0.25s ease;
@@ -809,12 +798,6 @@ dialog .stack {
   }
   .toolkit ul {
     gap: 7px;
-  }
-  .education {
-    font-size: 15px;
-  }
-  .education p {
-    font-size: 14px;
   }
   .dialog-content {
     padding: 0 16px 24px;

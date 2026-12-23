@@ -11,7 +11,7 @@
     "github": "https://github.com/coder-shanks",
     "blog": "https://fullyunderstood.com/"
   },
-  "summary": "I have 9+ years in software. Since joining Globant in May 2022, I’ve worked on projects for Deloitte. I lead frontend architecture for a platform used by over 100,000 people.",
+  "summary": "I have 9+ years in software. Since joining Globant in May 2022, I’ve worked on projects for Deloitte. I lead frontend architecture for a platform used by over 10,000 people.",
   "skills": [
     {
       "category": "Frontend",
@@ -92,7 +92,7 @@
       "period": "May 2022 – Present",
       "current": true,
       "bullets": [
-        "Led frontend development for a micro-frontend platform serving over 100,000 enterprise users worldwide.",
+        "Led frontend development for a micro-frontend platform serving over 10,000 enterprise users worldwide.",
         "Built the interfaces for workspace management, user access, data imports and cloud health checks.",
         "Helped design and roll out a central service registry so teams could add applications, manage assets and control access.",
         "Led the integration of real-time analytics across the platform.",
@@ -168,11 +168,5 @@
       "client": "Nielsen"
     }
   ],
-  "education": {
-    "degree": "B.Tech in Electronics and Telecommunication Engineering",
-    "school": "Rajarambapu Institute of Technology, Sangli",
-    "period": "2013 – 2017",
-    "grade": "8.11/10"
-  },
   "cv": "https://drive.google.com/file/d/1qSlziL52gVpl5ghVkkHnXtv8bQ9yz35T/view?usp=sharing"
 }
