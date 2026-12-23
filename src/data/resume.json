@@ -88,46 +88,45 @@
     {
       "title": "Senior Full Stack Developer",
       "company": "Globant",
-      "overview": "I lead frontend architecture and delivery for a platform used by over 100,000 people. I designed its service registry, trained more than 300 colleagues and mentored engineers through design reviews.",
+      "overview": "I designed the micro-frontend architecture and built tools that let teams set up cloud resources on demand. That automation helped cut DevOps costs by about 40%. I also trained over 300 colleagues to use the platform.",
       "period": "May 2022 – Present",
       "current": true,
       "bullets": [
-        "Designed a central registry so teams could add applications and manage access in one place.",
-        "Built tools for workspace setup, access, data imports and health checks. These helped automate infrastructure setup and cut DevOps overhead by about 40%.",
-        "Designed shared analytics to track how people use features across applications.",
-        "Trained more than 300 colleagues on the platform and mentored engineers through design reviews.",
-        "Fixed more than 150 issues flagged by static analysis and cleared the remaining security findings in under a week.",
+        "Led frontend development for a micro-frontend platform serving over 100,000 enterprise users worldwide.",
+        "Built the interfaces for workspace management, user access, data imports and cloud health checks.",
+        "Helped design and roll out a central service registry so teams could add applications, manage assets and control access.",
+        "Led the integration of real-time analytics across the platform.",
+        "Trained more than 300 colleagues and mentored new frontend and backend engineers.",
+        "Resolved over 150 SonarQube issues, addressed open-source vulnerabilities flagged by Mend and fixed penetration test findings in under a week.",
         "Contributed to API development with Next.js and Express.js."
       ],
       "achievements": [
         {
           "count": 3,
           "title": "Spot Awards",
-          "description": "for helping launch the product within a year of its first working version."
+          "description": "for helping the team turn an MVP into a market-ready product in one year."
         }
       ],
-      "cvBullets": 5,
       "client": "Deloitte",
       "logo": "/companies/globant.svg"
     },
     {
       "title": "Frontend Developer",
       "company": "RedBrick AI (YC W22)",
-      "overview": "As the primary frontend engineer, I worked with designers each week to build screens in React and TypeScript. I connected them to GraphQL and built a component library the team reused across the product.",
+      "overview": "As the primary frontend engineer, I reviewed designs with the UX team each week and built the screens in React and TypeScript. I connected them to GraphQL and expanded the shared component library.",
       "period": "August 2021 – May 2022",
       "current": false,
       "bullets": [
         "As the primary frontend engineer, worked with designers each week to build React screens in TypeScript and connect them to the GraphQL API.",
         "Built a shared component library so the team could reuse interactions across screens."
       ],
-      "cvBullets": 2,
-      "companyResult": "RedBrick AI’s revenue grew 15× in four months while I worked there.",
+      "companyResult": "RedBrick AI’s revenue grew 15× in four months during my time there.",
       "logo": "/companies/redbrick.png"
     },
     {
       "title": "Software Developer",
       "company": "Siemens Advanta",
-      "overview": "I built an Angular dashboard for project metrics and contributed to ng-apexcharts, the open-source charting library behind it. I also integrated APIs and set up automated tests with NUnit, SpecFlow and Jenkins.",
+      "overview": "I built an Angular dashboard to track project metrics and contributed to ng-apexcharts, the charting library behind it. I also built a test framework with NUnit and SpecFlow and ran API and integration tests through Jenkins.",
       "period": "January 2019 – August 2021",
       "current": false,
       "bullets": [
@@ -139,10 +138,9 @@
         {
           "count": 1,
           "title": "Spot Award",
-          "description": "for taking a feature from proof of concept to release."
+          "description": "for taking a key feature from proof of concept to release."
         }
       ],
-      "cvBullets": 2,
       "openSource": {
         "name": "ng-apexcharts",
         "url": "https://github.com/apexcharts/ng-apexcharts"
@@ -152,7 +150,7 @@
     {
       "title": "Assistant System Engineer",
       "company": "Tata Consultancy Services",
-      "overview": "I managed around 3,000 SQL Server instances worldwide for a market research company, handling installations, backups and recovery.",
+      "overview": "I diagnosed database failures and managed backups and recovery for about 3,000 SQL Server instances worldwide. I also installed SQL Server and configured production environments for Nielsen.",
       "period": "August 2017 – December 2018",
       "current": false,
       "bullets": [
@@ -166,8 +164,8 @@
           "description": "for helping migrate and upgrade over 1,000 database servers."
         }
       ],
-      "cvBullets": 1,
-      "logo": "/companies/tcs.svg"
+      "logo": "/companies/tcs.svg",
+      "client": "Nielsen"
     }
   ],
   "education": {
@@ -176,5 +174,5 @@
     "period": "2013 – 2017",
     "grade": "8.11/10"
   },
-  "cv": "/Shubham_Tarade_CV.pdf"
+  "cv": "https://drive.google.com/file/d/1qSlziL52gVpl5ghVkkHnXtv8bQ9yz35T/view?usp=sharing"
 }

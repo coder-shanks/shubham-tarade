@@ -43,8 +43,8 @@ export function Nav() {
         className={open ? "expanded" : ""}
         onClick={() => setOpen(false)}
       >
-        <a href="#work">Work</a>
         <a href="#experience">Experience</a>
+        <a href="#work">Work</a>
         <a href="#stack">Stack</a>
       </nav>
       <a

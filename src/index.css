@@ -569,7 +569,7 @@ article p {
     transition: transform 0.25s ease;
   }
   .job:hover .milestone {
-    transform: translateY(-3px) rotate(-5deg);
+    transform: translateY(-5px) scale(1.05);
   }
 }
 

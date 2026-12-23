@@ -18,8 +18,8 @@ export function Hero() {
       <div>
         <p className="intro">
           I’ve worked in software for {years}+ years. At{" "}
-          <strong>Globant</strong>, I lead frontend architecture for a{" "}
-          <strong>Deloitte</strong> platform used by{" "}
+          <strong>Globant</strong>, I lead frontend development for{" "}
+          <strong>Deloitte’s</strong> App Store v2, used by{" "}
           <strong>100,000+ people</strong>.
         </p>
         <div className="actions" id="contact">

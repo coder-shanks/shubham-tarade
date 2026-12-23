@@ -14,22 +14,26 @@ export const products: Project[] = [
     slug: "globant",
     image: "/work/globant.svg",
     alt: "",
-    title: "Frontend platform for Deloitte",
+    title: "App Store v2 for Deloitte",
     description:
-      "At Globant, I built tools for managing workspaces and access for Deloitte. They helped automate infrastructure setup and cut DevOps overhead by about 40%.",
+      "I led frontend development for a platform where teams add applications, manage access and track how people use each feature.",
     stack: ["Micro-frontends", "Service registry", "Analytics"],
     notes: [
       [
-        "Adding an application",
-        "Since joining Globant in May 2022, I’ve worked on projects for Deloitte. Different teams built the applications on Deloitte’s platform. I designed a central registry where teams could register a service and control who could use it.",
+        "Bringing applications together",
+        "I’ve worked on Deloitte projects since joining Globant in May 2022. For App Store v2, I designed a micro-frontend architecture so teams could bring their applications into one platform. I helped design and roll out the shared registry for services, assets and access permissions.",
       ],
       [
         "Automating setup",
-        "I built the interfaces for setting up workspaces, managing access, bringing in data and checking infrastructure health. Together, these features helped the team automate setup and reduce DevOps overhead by about 40%.",
+        "I built the interfaces for setting up workspaces, granting access, importing data and checking cloud health. These features helped automate infrastructure provisioning and cut DevOps costs by about 40%.",
       ],
       [
-        "Tracking usage",
-        "I designed a shared analytics system so teams could see how people used features across applications. I also taught more than 300 colleagues how to use the platform.",
+        "Getting ready for testing",
+        "In under a week, I resolved over 150 SonarQube issues, fixed vulnerabilities in open-source dependencies and addressed findings from penetration tests. The product moved into user acceptance testing on schedule.",
+      ],
+      [
+        "Helping teams adopt the platform",
+        "I led the integration of real-time analytics so teams could see which features people used across applications. I trained more than 300 colleagues and walked new frontend and backend engineers through the architecture.",
       ],
     ],
   },
@@ -39,7 +43,7 @@ export const products: Project[] = [
     alt: "",
     title: "Product UI at RedBrick AI",
     description:
-      "As the primary frontend engineer, I built the React interface and a library of components the team could reuse across screens.",
+      "I built and extended a shared React component library so the team could reuse the same interactions across new screens.",
     stack: ["React", "TypeScript", "GraphQL"],
     notes: [
       [

@@ -43,14 +43,14 @@ export default function App() {
   }
   return (
     <div id="top">
-      <a className="skip" href="#work">
-        Skip to work
+      <a className="skip" href="#experience">
+        Skip to experience
       </a>
       <Nav />
       <main>
         <Hero />
-        <Work onSelect={showProject} />
         <Experience />
+        <Work onSelect={showProject} />
         <Stack />
       </main>
       <footer>
