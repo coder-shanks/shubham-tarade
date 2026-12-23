@@ -4,10 +4,10 @@ import { useTheme } from "@/components/theme-provider"
 import { resume } from "@/lib/resume"
 
 export function Nav() {
-  const { theme, setTheme } = useTheme()
+  const { resolvedTheme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const dark = theme === "dark"
+  const dark = resolvedTheme === "dark"
   return (
     <header
       onBlur={(event) => {
