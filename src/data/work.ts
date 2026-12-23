@@ -17,11 +17,11 @@ export const products: Project[] = [
     title: "Frontend engineering for Deloitte",
     description:
       "I led frontend development for a platform where teams add applications, manage access and track how people use each feature.",
-    stack: ["Micro-frontends", "Service registry", "Analytics"],
+    stack: ["Micro-frontends", "Unified Registry", "RBAC", "Analytics"],
     notes: [
       [
         "Bringing applications together",
-        "I’ve worked on Deloitte projects since joining Globant in May 2022. I designed a micro-frontend architecture so teams could bring their applications into one platform. I helped design and roll out the shared registry for services, assets and access permissions.",
+        "I’ve worked on Deloitte projects since joining Globant in May 2022. I designed a micro-frontend architecture so teams could bring their applications into one platform. I helped roll out a unified registry for services and assets, with role-based access control (RBAC).",
       ],
       [
         "Automating setup",

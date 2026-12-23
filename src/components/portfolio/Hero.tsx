@@ -16,12 +16,21 @@ export function Hero() {
         <p className="role">{resume.profile.title}</p>
       </div>
       <div>
-        <p className="intro">
-          I’ve worked in software for {years}+ years. At{" "}
-          <strong>Globant</strong>, I lead frontend development for a{" "}
-          <strong>Deloitte</strong> platform used by{" "}
-          <strong>10,000+ people</strong>.
-        </p>
+        <div className="intro">
+          <p>
+            <strong>{years}+ years</strong> across frontend, backend, testing
+            and CI/CD.
+          </p>
+          <p>
+            I helped scale a platform to <strong>10,000+ users</strong> and led
+            UI development at RedBrick AI as its revenue grew{" "}
+            <strong>15×</strong>.
+          </p>
+          <p>
+            I use AI to build faster, then run automated tests and security
+            checks before release.
+          </p>
+        </div>
         <div className="actions" id="contact">
           <a className="pill primary" href={`mailto:${resume.contact.email}`}>
             Get in touch <ArrowUpRight size={17} />

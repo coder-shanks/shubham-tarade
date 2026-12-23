@@ -1,7 +1,7 @@
 {
   "profile": {
     "name": "Shubham Tarade",
-    "title": "Senior Frontend Engineer"
+    "title": "Senior Full Stack Developer"
   },
   "contact": {
     "email": "sgstarade@gmail.com"
@@ -94,7 +94,7 @@
       "bullets": [
         "Led frontend development for a micro-frontend platform serving over 10,000 enterprise users worldwide.",
         "Built the interfaces for workspace management, user access, data imports and cloud health checks.",
-        "Helped design and roll out a central service registry so teams could add applications, manage assets and control access.",
+        "Helped design and roll out a unified registry so teams could add applications, manage assets and control access by role.",
         "Led the integration of real-time analytics across the platform.",
         "Trained more than 300 colleagues and mentored new frontend and backend engineers.",
         "Resolved over 150 SonarQube issues, addressed open-source vulnerabilities flagged by Mend and fixed penetration test findings in under a week.",
