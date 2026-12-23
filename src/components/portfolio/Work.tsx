@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import { ArrowUpRight, Moon, Play, Sun, Sunset, X } from "lucide-react"
 import { games, products, projects, tools, type Project } from "@/data/work"
+import { animateReorder } from "@/lib/reorder"
 
 const filters = {
   All: projects,
@@ -94,6 +95,7 @@ export function Work({
   onHour,
 }: { onSelect: (project: Project) => void } & Clock) {
   const [filter, setFilter] = useState<keyof typeof filters>("All")
+  const grid = useRef<HTMLDivElement>(null)
   return (
     <section id="work">
       <div className="section-top">
@@ -103,14 +105,14 @@ export function Work({
             <button
               key={key}
               aria-pressed={key === filter}
-              onClick={() => setFilter(key)}
+              onClick={() => animateReorder(grid.current, () => setFilter(key))}
             >
               {key}
             </button>
           ))}
         </div>
       </div>
-      <div className="grid">
+      <div className="grid" ref={grid}>
         {filters[filter].map((project) => (
           <article key={project.slug}>
             <Artwork project={project} card hour={hour} onHour={onHour} />

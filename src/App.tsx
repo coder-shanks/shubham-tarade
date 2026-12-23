@@ -7,6 +7,7 @@ import { Stack } from "@/components/portfolio/Stack"
 import { Experience } from "@/components/portfolio/Experience"
 import { projects, type Project } from "@/data/work"
 import { closeProject, openProject } from "@/lib/project-transition"
+import { usePastHero } from "@/lib/use-past-hero"
 
 function currentProject() {
   return (
@@ -18,6 +19,7 @@ function currentProject() {
 
 export default function App() {
   const [selected, setSelected] = useState(currentProject)
+  const pastHero = usePastHero()
   const [hour, setHour] = useState(0)
   useEffect(() => {
     const sync = (event: PopStateEvent) => {
@@ -57,7 +59,7 @@ export default function App() {
       <a className="skip" href="#experience">
         Skip to experience
       </a>
-      <Nav />
+      <Nav pastHero={pastHero} />
       <div className="page">
         <main>
           <Hero />
@@ -65,12 +67,14 @@ export default function App() {
           <Work onSelect={showProject} hour={hour} onHour={setHour} />
           <Stack />
         </main>
-        <footer>
-          <a className="inline" href="#top">
-            Back to top <ArrowUp size={16} />
-          </a>
-        </footer>
       </div>
+      <a
+        className={pastHero ? "icon to-top showing" : "icon to-top"}
+        href="#top"
+        aria-label="Back to top"
+      >
+        <ArrowUp />
+      </a>
       {selected && (
         <WorkDialog
           selected={selected}

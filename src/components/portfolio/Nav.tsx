@@ -1,28 +1,14 @@
-import { useEffect, useRef, useState } from "react"
+import { useRef, useState } from "react"
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { resume } from "@/lib/resume"
 
-export function Nav() {
+export function Nav({ pastHero }: { pastHero: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
   const [open, setOpen] = useState(false)
   const menuButton = useRef<HTMLButtonElement>(null)
-  const [pastHero, setPastHero] = useState(false)
   const dark = resolvedTheme === "dark"
   const mail = `mailto:${resume.contact.email}`
-
-  // Offer "Get in touch" here once the introduction's button is out of view.
-  useEffect(() => {
-    const button = document.getElementById("contact")
-    if (!button) return
-    const observer = new IntersectionObserver(
-      ([entry]) =>
-        setPastHero(!entry.isIntersecting && entry.boundingClientRect.top < 72),
-      { rootMargin: "-72px 0px 0px" }
-    )
-    observer.observe(button)
-    return () => observer.disconnect()
-  }, [])
   return (
     <header
       className={pastHero ? "past-hero" : undefined}

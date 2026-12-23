@@ -60,7 +60,14 @@ a {
     color 0.2s,
     background 0.2s,
     transform 0.2s,
-    border-color 0.2s;
+    border-color 0.2s,
+    scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.pill:active,
+.icon:active,
+.filters button:active,
+.hours button:active {
+  scale: 0.97;
 }
 :focus-visible {
   outline: 3px solid var(--accent);
@@ -146,7 +153,8 @@ header .header-contact {
       opacity 0.2s,
       visibility 0.2s,
       color 0.2s,
-      background 0.2s;
+      background 0.2s,
+      scale 0.16s cubic-bezier(0.23, 1, 0.32, 1);
   }
   header.past-hero > :not(.brand) {
     transform: none;
@@ -211,6 +219,39 @@ nav a:hover,
   gap: 4%;
   align-items: center;
   padding: clamp(82px, calc(6vw + 22px), 112px) 0 clamp(68px, 7vw, 102px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .status,
+  .hero h1,
+  .role,
+  .intro p,
+  .actions {
+    animation: rise 0.4s cubic-bezier(0.23, 1, 0.32, 1) backwards;
+  }
+  .hero h1 {
+    animation-delay: 50ms;
+  }
+  .role {
+    animation-delay: 100ms;
+  }
+  .intro p {
+    animation-delay: 150ms;
+  }
+  .intro p:nth-child(2) {
+    animation-delay: 200ms;
+  }
+  .intro p:nth-child(3) {
+    animation-delay: 250ms;
+  }
+  .actions {
+    animation-delay: 300ms;
+  }
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
 }
 .status {
   gap: 10px;
@@ -478,6 +519,10 @@ article p {
   padding: 9px 15px;
   min-width: 132px;
 }
+#timeline,
+.grid {
+  overflow-anchor: none;
+}
 #timeline {
   list-style: none;
   padding: 0;
@@ -646,14 +691,32 @@ article p {
   font-weight: 550;
   letter-spacing: -0.02em;
 }
-footer {
-  border-top: 1px solid var(--line);
-  display: flex;
-  justify-content: flex-end;
-  padding: 24px 0 36px;
+/* Sits beside the content on wide screens and over its corner on small ones. */
+.to-top {
+  position: fixed;
+  right: max(16px, calc((100% - var(--page)) / 2 - 68px));
+  bottom: 24px;
+  z-index: 9;
+  width: 44px;
+  height: 44px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  box-shadow: 0 4px 14px #00000014;
 }
-footer a {
-  padding: 8px 0;
+.to-top:not(.showing) {
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 8px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .to-top {
+    transition:
+      opacity 0.2s,
+      visibility 0.2s,
+      translate 0.25s cubic-bezier(0.23, 1, 0.32, 1),
+      scale 0.16s cubic-bezier(0.23, 1, 0.32, 1),
+      background 0.2s;
+  }
 }
 dialog {
   view-transition-name: project-dialog;
@@ -835,6 +898,9 @@ dialog .stack {
   #stack,
   #experience {
     padding: 32px 0 50px;
+  }
+  #stack {
+    padding-bottom: 88px;
   }
   .grid {
     grid-template-columns: 1fr;

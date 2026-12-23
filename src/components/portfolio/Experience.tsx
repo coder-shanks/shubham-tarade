@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useRef, useState } from "react"
 import {
   ArrowUpRight,
   ArrowDownWideNarrow,
@@ -6,10 +6,12 @@ import {
   Award,
   TrendingUp,
 } from "lucide-react"
+import { animateReorder } from "@/lib/reorder"
 import { resume } from "@/lib/resume"
 
 export function Experience() {
   const [oldestFirst, setOldestFirst] = useState(false)
+  const timeline = useRef<HTMLOListElement>(null)
   const jobs = oldestFirst
     ? [...resume.experience].reverse()
     : resume.experience
@@ -20,14 +22,16 @@ export function Experience() {
         <h2 id="experience-title">Experience</h2>
         <button
           className="pill order"
-          onClick={() => setOldestFirst(!oldestFirst)}
+          onClick={() =>
+            animateReorder(timeline.current, () => setOldestFirst(!oldestFirst))
+          }
           aria-controls="timeline"
         >
           <SortIcon size={16} aria-hidden="true" />
           {oldestFirst ? "Oldest first" : "Newest first"}
         </button>
       </div>
-      <ol id="timeline">
+      <ol id="timeline" ref={timeline}>
         {jobs.map((job) => (
           <li className="job" key={job.company}>
             <div className="job-meta">
