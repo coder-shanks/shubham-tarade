@@ -1,8 +1,13 @@
 import { useLayoutEffect, useRef, useState } from "react"
 import { ArrowUpRight, Moon, Play, Sun, Sunset, X } from "lucide-react"
-import { games, products, projects, type Project } from "@/data/work"
+import { games, products, projects, tools, type Project } from "@/data/work"
 
-const filters = { All: projects, Professional: products, Games: games }
+const filters = {
+  All: projects,
+  Professional: products,
+  Tools: tools,
+  Games: games,
+}
 const scenes = [
   { name: "Afternoon", slug: "konkan-summer", icon: Sun },
   { name: "Golden hour", slug: "golden", icon: Sunset },
@@ -115,7 +120,7 @@ export function WorkDialog({
   selected,
   onClose,
 }: {
-  selected: Project | "arcade"
+  selected: Project
   onClose: () => void
 }) {
   const ref = useRef<HTMLDialogElement>(null)
@@ -138,50 +143,26 @@ export function WorkDialog({
     >
       <div className="dialog-content">
         <div className="section-top">
-          <h2 id="dialog-title">
-            {selected === "arcade" ? "Choose a game" : selected.title}
-          </h2>
+          <h2 id="dialog-title">{selected.title}</h2>
           <button className="icon close" onClick={onClose} aria-label="Close">
             <X />
           </button>
         </div>
-        {selected === "arcade" ? (
-          <div className="games">
-            {games.map((game) => (
-              <a
-                key={game.slug}
-                href={game.play}
-                target="_blank"
-                rel="noreferrer"
-              >
-                <img src={`/work/${game.slug}.jpg`} alt="" />
-                <span>
-                  {game.title}
-                  <small>{game.stack[0]} · Play in a new tab</small>
-                </span>
-                <ArrowUpRight />
-              </a>
+        <Artwork project={selected} />
+        <div className="card-title">
+          <ul className="stack">
+            {selected.stack.map((item) => (
+              <li key={item}>{item}</li>
             ))}
+          </ul>
+          {selected.play && <PlayLink project={selected} />}
+        </div>
+        {selected.notes.map(([heading, text]) => (
+          <div className="note" key={heading}>
+            <h3>{heading}</h3>
+            <p>{text}</p>
           </div>
-        ) : (
-          <>
-            <Artwork project={selected} />
-            <div className="card-title">
-              <ul className="stack">
-                {selected.stack.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-              {selected.play && <PlayLink project={selected} />}
-            </div>
-            {selected.notes.map(([heading, text]) => (
-              <div className="note" key={heading}>
-                <h3>{heading}</h3>
-                <p>{text}</p>
-              </div>
-            ))}
-          </>
-        )}
+        ))}
       </div>
     </dialog>
   )

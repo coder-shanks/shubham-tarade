@@ -26,13 +26,7 @@ export function Nav() {
         className="brand"
         onClick={() => setOpen(false)}
       >
-        <svg viewBox="0 0 60 34" width="51" height="30" aria-hidden="true">
-          <path
-            fill="currentColor"
-            d="M8 2h26l-3 7H12l-1 4h17l-4 14-5 4H0l2-7h16l1-4H2l3-15zm29 0h23l-2 7h-8l-6 22h-8l6-22h-8z"
-          />
-          <circle cx="53" cy="27" r="4.4" fill="var(--accent)" />
-        </svg>
+        <img src="/shubham-tarade.png" width="44" height="44" alt="" />
       </a>
       <button
         ref={menuButton}
@@ -52,11 +46,10 @@ export function Nav() {
         <a href="#work">Work</a>
         <a href="#experience">Experience</a>
         <a href="#about">About</a>
-        <a href="#contact">Contact</a>
       </nav>
       <a
         className="pill resume"
-        href={resume.driveLink}
+        href={resume.cv}
         target="_blank"
         rel="noreferrer"
       >

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 405">
+  <defs>
+    <linearGradient id="sky" x2=".9" y2="1">
+      <stop stop-color="#dff5ff"/><stop offset="1" stop-color="#8cbfea"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".9" y2=".9">
+      <stop stop-color="#fff"/><stop offset="1" stop-color="#e8f1ff"/>
+    </linearGradient>
+    <pattern width="32" height="32" id="grid" patternUnits="userSpaceOnUse">
+      <path d="M0 32V0H32" fill="none" stroke="#547ca9" opacity=".28"/>
+    </pattern>
+    <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="13"/></filter>
+    <rect id="corner" x="-4" y="-4" width="8" height="8" fill="white" stroke="#3150d7" stroke-width="2"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h720v405H0z"/>
+  <path fill="url(#grid)" d="M0 0h720v405H0z"/>
+  <g transform="rotate(7 360 202)">
+    <rect x="253" y="75" width="220" height="285" fill="#1e5089" opacity=".4" filter="url(#shadow)"/>
+    <rect x="247" y="61" width="225" height="288" rx="5" fill="#b0c7e7" stroke="#819bbe" transform="rotate(-14 360 202)"/>
+    <rect x="247" y="58" width="225" height="288" rx="5" fill="#dee8fb" stroke="#fff" transform="rotate(-14 360 202)"/>
+    <rect x="247" y="58" width="225" height="288" rx="5" fill="#a1b4d3"/>
+    <rect x="247" y="54" width="225" height="288" rx="5" fill="url(#paper)" stroke="#fff"/>
+    <path stroke="#a7b5cb" stroke-width="9" d="M273 90h78"/>
+    <path stroke="#c3cfe0" stroke-width="7" d="M273 121h173m-173 15h142m-142 38h173m-173 15h166m-166 15h111m-111 56h173m-173 15h158m-158 15h116"/>
+    <path stroke="#14181e" stroke-width="19" d="M273 154h110m-110 76h172"/>
+    <rect x="266" y="214" width="186" height="32" fill="none" stroke="#3150d7" stroke-width="2"/>
+    <use href="#corner" x="266" y="214"/><use href="#corner" x="452" y="214"/>
+    <use href="#corner" x="266" y="246"/><use href="#corner" x="452" y="246"/>
+  </g>
+  <circle cx="468" cy="293" r="49" fill="#1d3b83" filter="url(#shadow)" opacity=".5"/>
+  <circle cx="468" cy="283" r="49" fill="#1c3aa7"/>
+  <circle cx="468" cy="279" r="49" fill="#3458df" stroke="#8aa9ff" stroke-width="2"/>
+  <rect x="448" y="275" width="40" height="28" rx="6" fill="white"/>
+  <path d="M456 275v-9a12 12 0 0 1 24 0v9" fill="none" stroke="white" stroke-width="6"/>
+  <circle cx="468" cy="288" r="4" fill="#3458df"/>
+</svg>

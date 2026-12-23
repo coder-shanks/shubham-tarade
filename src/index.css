@@ -1,8 +1,3 @@
-@font-face {
-  font-family: Kalam;
-  font-display: swap;
-  src: url("/fonts/kalam-latin-400-normal.woff2") format("woff2");
-}
 :root {
   font-family: "Geist Variable", sans-serif;
   --paper: #fcfcfa;
@@ -12,7 +7,6 @@
   --soft: #f1f1ee;
   --accent: #f74b23;
   --dot: #1fa569;
-  --grid: #d7d7d1;
   color: var(--ink);
   background: var(--paper);
   font-synthesis: none;
@@ -28,7 +22,6 @@
   --line: #363638;
   --soft: #27282a;
   --dot: #5bd199;
-  --grid: #414142;
 }
 * {
   box-sizing: border-box;
@@ -56,8 +49,7 @@ button {
   padding: 0;
 }
 button,
-a,
-summary {
+a {
   transition:
     color 0.2s,
     background 0.2s,
@@ -109,11 +101,7 @@ nav,
 .card-title,
 .read,
 .stack,
-.inline,
-.email,
-.links,
-.links a,
-.games a {
+.inline {
   display: flex;
   align-items: center;
 }
@@ -126,6 +114,12 @@ header {
 }
 .brand {
   margin-right: auto;
+  border-radius: 50%;
+}
+.brand img {
+  width: 44px;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1px var(--line);
 }
 nav {
   gap: 34px;
@@ -133,8 +127,6 @@ nav {
 }
 nav a:hover,
 .inline:hover,
-.email a:hover,
-.links a:hover,
 .read:hover {
   color: var(--accent);
 }
@@ -163,8 +155,7 @@ nav a:hover,
   height: 21px;
 }
 .icon:hover,
-.pill:hover,
-.games a:hover {
+.pill:hover {
   background: var(--soft);
 }
 .menu {
@@ -172,9 +163,10 @@ nav a:hover,
 }
 .hero {
   display: grid;
-  grid-template-columns: 57% 43%;
+  grid-template-columns: 55% 1fr;
+  gap: 4%;
   align-items: center;
-  padding: clamp(54px, 5.5vw, 78px) 0 clamp(65px, 6.2vw, 92px);
+  padding: clamp(60px, 6vw, 90px) 0 clamp(68px, 7vw, 102px);
 }
 .status {
   gap: 10px;
@@ -217,7 +209,7 @@ h1 span {
 .intro,
 article p,
 .note p,
-details p,
+.job p,
 #about p {
   color: var(--muted);
   line-height: 1.62;
@@ -225,10 +217,10 @@ details p,
   text-wrap: pretty;
 }
 .intro {
-  max-width: 465px;
-  width: 91%;
-  font-size: clamp(16px, 1.32vw, 18px);
-  margin: 24px 0 30px;
+  font-size: clamp(17px, 1.48vw, 20px);
+  line-height: 1.55;
+  margin-bottom: 23px;
+  letter-spacing: -0.025em;
 }
 strong {
   font-weight: 560;
@@ -258,58 +250,9 @@ strong {
 .actions .icon:hover {
   transform: translateY(-2px);
 }
-.arcade {
-  position: relative;
-  isolation: isolate;
-  width: 96%;
-  margin: 1% 0 -4% auto;
-  user-select: none;
-  -webkit-tap-highlight-color: transparent;
-}
-.arcade::before {
-  content: "";
-  position: absolute;
-  inset: -16% -9%;
-  z-index: -1;
-  background: radial-gradient(var(--grid) 1.1px, transparent 1.3px) center /
-    19px 19px;
-  mask-image: radial-gradient(ellipse, black 40%, transparent 73%);
-}
-.stick {
-  position: absolute;
-  inset: 0;
-  transform-origin: 34.73% 34%;
-  transform: rotate(var(--angle, 0deg));
-  transition: transform 0.32s cubic-bezier(0.28, 1.7, 0.56, 1);
-}
-.arcade:active .stick {
-  transform: rotate(-14deg);
-}
-.scribble {
-  position: absolute;
-  left: 63%;
-  top: 10%;
-  transform: rotate(7deg);
-  font:
-    400 clamp(17px, 1.68vw, 23px)/1 Kalam,
-    cursive;
-  white-space: nowrap;
-}
-.scribble svg {
-  position: absolute;
-  width: 63%;
-  top: 100%;
-  right: 75%;
-  transform: rotate(-10deg);
-  transition: transform 0.3s;
-}
-.arcade:hover .scribble svg {
-  transform: translate(-7px, 3px) rotate(-15deg);
-}
 #work,
 #experience,
-#about,
-footer {
+#about {
   border-top: 1px solid var(--line);
   padding: 44px 0 88px;
 }
@@ -449,92 +392,50 @@ article p {
   content: "·";
   margin-right: 10px;
 }
-#experience h2,
-footer h2 {
-  margin-bottom: 30px;
+#experience h2 {
+  margin-bottom: 15px;
 }
-details {
-  border-bottom: 1px solid var(--line);
-}
-summary {
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 1.25fr 1.2fr 1fr auto;
-  gap: 14px;
-  align-items: center;
-  padding: 25px 0;
-  color: var(--muted);
-  letter-spacing: -0.02em;
-  list-style: none;
-}
-summary::-webkit-details-marker {
-  display: none;
-}
-summary span:first-child {
-  color: var(--ink);
-  font-size: 19px;
-  font-weight: 560;
-  letter-spacing: -0.03em;
-}
-summary span:nth-child(3) {
-  text-align: right;
-  font-size: 14px;
-}
-summary svg {
-  margin-left: 12px;
-  transition: transform 0.25s;
-}
-summary:hover svg {
-  color: var(--accent);
-}
-details[open] svg {
-  transform: rotate(45deg);
-}
-details p {
-  max-width: 70ch;
-  padding-bottom: 20px;
-}
+.job,
 #about {
   display: grid;
   grid-template-columns: 36% 1fr;
+}
+.job {
+  padding: 27px 0;
+}
+.job + .job {
+  border-top: 1px solid var(--line);
+}
+.job h3,
+.job h4 {
+  font-size: 19px;
+  margin: 0 0 8px;
+  letter-spacing: -0.028em;
+  line-height: 1.4;
+  font-weight: 570;
+}
+.job > div:first-child p {
+  font-size: 14px;
 }
 #about p {
   font-size: 18px;
   margin-bottom: 18px;
 }
-.inline,
-.links a {
+.inline {
   width: fit-content;
   gap: 5px;
   font-size: 15px;
   font-weight: 550;
   letter-spacing: -0.02em;
 }
-.email {
-  gap: 14px;
-  flex-wrap: wrap;
-}
-.email a {
-  letter-spacing: -0.055em;
-  font-size: clamp(24px, 3.6vw, 48px);
-  font-weight: 520;
-}
-.email span {
-  font-size: 14px;
-  color: var(--muted);
-}
-.links {
-  gap: 26px;
-  margin-top: 56px;
-}
-.links a:last-child {
-  margin-left: auto;
-}
-.links svg {
-  width: 16px;
-}
 footer {
-  padding-bottom: 44px;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: flex-end;
+  padding: 24px 0 36px;
+}
+footer a {
+  padding: 8px 0;
 }
 html:has(dialog[open]) {
   overflow: hidden;
@@ -584,37 +485,6 @@ dialog .stack {
   font-size: 19px;
   margin-bottom: 9px;
 }
-.games {
-  display: grid;
-  gap: 12px;
-}
-.games a {
-  gap: 20px;
-  padding: 12px;
-  border-radius: 16px;
-  border: 1px solid var(--line);
-  font-size: 21px;
-  font-weight: 580;
-  letter-spacing: -0.035em;
-}
-.games img {
-  width: 35%;
-  aspect-ratio: 16/10;
-  object-fit: cover;
-  border-radius: 9px;
-}
-.games small {
-  display: block;
-  font-size: 14px;
-  color: var(--muted);
-  font-weight: 400;
-  letter-spacing: -0.01em;
-  margin-top: 4px;
-}
-.games svg {
-  margin-left: auto;
-  margin-right: 6px;
-}
 @media (max-width: 980px) {
   #top {
     width: 89%;
@@ -627,12 +497,19 @@ dialog .stack {
   }
   .hero {
     padding: 48px 0 68px;
+    grid-template-columns: 52% 1fr;
   }
-  .arcade {
-    width: 100%;
+  h1 {
+    font-size: 5.8vw;
   }
-  .intro {
-    width: 98%;
+  .primary {
+    font-size: 14px;
+    padding: 12px 15px;
+    gap: 8px;
+    margin-right: 3px;
+  }
+  .actions {
+    gap: 4px;
   }
   .card-title {
     gap: 6px;
@@ -640,19 +517,12 @@ dialog .stack {
   h3 {
     font-size: 20px;
   }
-  summary {
-    grid-template-columns: 1.1fr 1.05fr auto auto;
-    font-size: 15px;
-  }
-  summary span:first-child {
-    font-size: 17px;
-  }
 }
 @media (max-width: 760px) {
   header {
     height: 78px;
   }
-  .brand svg {
+  .brand img {
     width: 42px;
   }
   .menu {
@@ -689,8 +559,8 @@ dialog .stack {
   }
   .hero {
     grid-template-columns: 1fr;
-    padding: 38px 0 30px;
-    gap: 45px;
+    padding: 38px 0 45px;
+    gap: 19px;
   }
   h1 {
     font-size: clamp(33px, 10.2vw, 64px);
@@ -704,20 +574,12 @@ dialog .stack {
   }
   .intro {
     width: 100%;
-    margin: 18px 0 24px;
+    margin: 0 0 22px;
     max-width: 34em;
-  }
-  .arcade {
-    width: min(87%, 340px);
-    margin: 0 auto;
-  }
-  .scribble {
-    font-size: clamp(16px, 4.8vw, 20px);
   }
   #work,
   #about,
-  #experience,
-  footer {
+  #experience {
     padding: 32px 0 50px;
   }
   .grid {
@@ -733,7 +595,7 @@ dialog .stack {
     margin-top: 12px;
   }
   article p,
-  details p,
+  .job p,
   .note p {
     font-size: 15px;
   }
@@ -744,42 +606,20 @@ dialog .stack {
   #about p {
     font-size: 16px;
   }
-  summary {
-    grid-template-columns: 1fr auto;
-    gap: 6px;
-    padding: 20px 0;
+  .job {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding: 22px 0;
   }
-  summary span:nth-child(3) {
-    text-align: left;
-    font-size: 13px;
+  .job h3 {
+    margin: 0 0 2px;
   }
-  summary svg {
-    grid-column: 2;
-    grid-row: 1 / 4;
+  .job h4 {
+    font-size: 16px;
+    margin-bottom: 5px;
   }
-  #experience h2,
-  footer h2 {
-    margin-bottom: 15px;
-  }
-  .links {
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 30px;
-  }
-  .links a {
-    font-size: 14px;
-  }
-  .games a {
-    gap: 12px;
-    font-size: 17px;
-    padding: 9px;
-  }
-  .games small {
-    font-size: 12px;
-  }
-  .games svg {
-    width: 18px;
-    margin-right: 0;
+  #experience h2 {
+    margin-bottom: 8px;
   }
   .dialog-content {
     padding: 0 16px 24px;
@@ -801,22 +641,22 @@ dialog .stack {
     flex-direction: column;
     margin-bottom: 20px;
   }
+  .filters {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
   .filters button {
-    padding: 8px 14px;
+    padding: 8px clamp(7px, 2.6vw, 14px);
     font-size: 13px;
   }
-  .links a:last-child {
-    width: 100%;
-    margin-left: 0;
-  }
   .actions {
-    gap: 3px;
+    gap: 2px;
   }
-  .email {
-    gap: 4px;
-  }
-  .email a {
-    font-size: 6.7vw;
+  .primary {
+    font-size: clamp(12px, 3.6vw, 15px);
+    gap: 6px;
+    padding: 12px;
+    margin-right: 0;
   }
   .hours {
     right: 9px;
@@ -832,8 +672,6 @@ dialog .stack {
   *::after {
     transition: none !important;
   }
-  .arcade .stick,
-  .arcade:hover .scribble svg,
   article:has(.read:hover) .art img {
     transform: none;
   }

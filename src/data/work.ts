@@ -7,76 +7,25 @@ interface Project {
   play?: string
 }
 
-export const games: Project[] = [
-  {
-    slug: "konkan-summer",
-    title: "Konkan Summer",
-    description:
-      "A 3D village on Maharashtra’s coast. Find five kites or just take the dog for a walk.",
-    stack: ["Three.js", "WebGL 2", "JavaScript"],
-    play: "https://konkan-summer.strawhatss.workers.dev",
-    notes: [
-      [
-        "A place built in code",
-        "Sagarwadi is fictional, but its details come from the Konkan coast. I built the tiled roofs, fishing boats and roadside tea shop in code. The visual style takes inspiration from Vicente Lucendo’s Summer Afternoon.",
-      ],
-      [
-        "One clock for the whole village",
-        "Try the three times of day above. In the game, the sun, haze, lamps and ambient sound share a clock. Changing the time by hand stops the automatic cycle, so you can stay at sunset.",
-      ],
-      [
-        "A complete game in one file",
-        "The build packs the models, shaders, fonts and sounds into a single HTML file that also works offline. Automated playthroughs cover keyboard and touch controls, finding the kites and starting again.",
-      ],
-    ],
-  },
-  {
-    slug: "ginja-ninja",
-    title: "Ginja Ninja",
-    description:
-      "A grappling-hook platformer with the feel of a cable TV game, right down to the remote.",
-    stack: ["Phaser", "TypeScript", "Vite"],
-    play: "https://ginja-ninja.strawhatss.workers.dev",
-    notes: [
-      [
-        "Why a remote?",
-        "A set-top box has no thumbstick or pressure-sensitive buttons. You can use a keyboard or pick up the on-screen remote, where a tap always gives you the same jump height.",
-      ],
-      [
-        "Recreating the delay",
-        "In authentic mode, the directional pad accepts one direction at a time and adds a 50 ms delay. I kept that behaviour optional so you can also swing through a level with responsive controls.",
-      ],
-      [
-        "From AI art to sprites",
-        "I used Gemini to generate source art. A build script removes the magenta backgrounds, slices character sheets into individual poses and scales them for the game. I can replace a sheet and rebuild the assets without cutting out every frame by hand.",
-      ],
-      [
-        "Racing yourself",
-        "The game saves your fastest route locally for each difficulty. Race the ghost on your next attempt. It can show a quicker way through the level without touching enemies or collecting anything.",
-      ],
-    ],
-  },
-]
-
 export const products: Project[] = [
   {
     slug: "globant",
     title: "Frontend platform at Globant",
     description:
-      "A shared home for enterprise applications serving 100,000+ users worldwide.",
+      "I built tools for managing workspaces and access. They helped automate infrastructure setup and cut DevOps overhead by about 40%.",
     stack: ["Micro-frontends", "Service registry", "Analytics"],
     notes: [
       [
-        "Getting teams onto the platform",
-        "I led frontend architecture and delivery across a platform made up of multiple applications. Teams needed a consistent way to onboard a service and control who could use it. I designed and rolled out a central service registry for both tasks.",
+        "Adding an application",
+        "Different teams built the applications on our platform. I designed a central registry where teams could register a service and control who could use it.",
       ],
       [
-        "From setup to health checks",
-        "I delivered workspace management, access management, data ingress and infrastructure health integration. Together these supported automated provisioning and helped reduce DevOps overhead by about 40%.",
+        "Automating setup",
+        "I built the interfaces for setting up workspaces, managing access, bringing in data and checking infrastructure health. Together, these features helped the team automate setup and reduce DevOps overhead by about 40%.",
       ],
       [
-        "Seeing across applications",
-        "I designed shared analytics to understand how people moved through the different frontends. I also trained more than 300 people across the organisation and mentored engineers through design reviews and architecture walkthroughs.",
+        "Tracking usage",
+        "I designed a shared analytics system so teams could see how people used features across applications. I also taught more than 300 colleagues how to use the platform.",
       ],
     ],
   },
@@ -84,23 +33,112 @@ export const products: Project[] = [
     slug: "redbrick",
     title: "Product UI at RedBrick AI",
     description:
-      "The frontend and reusable UI components for a fast-growing Y Combinator startup.",
+      "As the primary frontend engineer, I built the React interface and a library of components the team could reuse across screens.",
     stack: ["React", "TypeScript", "GraphQL"],
     notes: [
       [
-        "Owning the interface",
-        "As the primary frontend engineer at RedBrick AI (YC W22), I was responsible for UI delivery and frontend architecture. I worked with the UX team every week to take features from design to working software.",
+        "From design to release",
+        "I met with the UX team each week to review designs, then built the screens in React and TypeScript. I connected them to the product’s data through GraphQL.",
       ],
       [
-        "Keeping screens consistent",
-        "I built and extended a shared React component library. Pulling repeated interactions into components meant that new screens could use the same behaviour and visual details as existing ones.",
-      ],
-      [
-        "Working through growth",
-        "I used TypeScript and GraphQL to connect the interface to the product’s data. During four months of this work, the company’s revenue grew 15×.",
+        "Reusing interactions",
+        "When the same interaction appeared on several screens, I moved it into a shared component. That gave the team one place to update the behaviour across the product.",
       ],
     ],
   },
 ]
-export const projects = [...games, ...products]
+
+export const games: Project[] = [
+  {
+    slug: "konkan-summer",
+    title: "Konkan Summer",
+    description:
+      "I built a 3D village on the Konkan coast and packed its models, lighting and sound into one HTML file that works offline.",
+    stack: ["Three.js", "WebGL 2", "JavaScript"],
+    play: "https://konkan-summer.strawhatss.workers.dev",
+    notes: [
+      [
+        "Exploring Sagarwadi",
+        "I built the tiled roofs, fishing boats and roadside tea shop in code. You can look for five hidden kites or take the dog for a walk. Vicente Lucendo’s Summer Afternoon inspired the visual style.",
+      ],
+      [
+        "One clock for the village",
+        "The sun, haze, lamps and ambient sound follow the same clock. Try the three times of day above. In the game, picking a time stops the clock so you can stay at sunset.",
+      ],
+      [
+        "Testing the journey",
+        "Automated tests play through the kite hunt, reload the game and start a second round. They also check touch controls and small interactions like throwing a stick for the dog.",
+      ],
+    ],
+  },
+  {
+    slug: "ginja-ninja",
+    title: "Ginja Ninja",
+    description:
+      "I recreated the feel of a cable TV game with an on-screen remote, a grappling hook and an optional 50 ms input delay.",
+    stack: ["Phaser", "TypeScript", "Vite"],
+    play: "https://ginja-ninja.strawhatss.workers.dev",
+    notes: [
+      [
+        "Playing with a remote",
+        "On the remote, every tap makes the ninja jump to the same height. In authentic mode, the directional pad accepts one direction at a time and adds a 50 ms delay. You can switch to a keyboard for finer control.",
+      ],
+      [
+        "From AI art to sprites",
+        "I used Gemini for the source art and wrote a script to remove backgrounds, cut character sheets into poses and resize each frame. I can now replace a sheet without cutting out the poses by hand.",
+      ],
+      [
+        "Racing yourself",
+        "The game saves your fastest route in your browser. On your next attempt, you can race a replay that passes through enemies and leaves collectibles for you.",
+      ],
+    ],
+  },
+]
+
+export const tools: Project[] = [
+  {
+    slug: "tier-list-maker",
+    title: "Tier List Maker",
+    description:
+      "I built a ranking board for live streams. Viewers vote from their phones, and the host can move each item to its winning tier.",
+    stack: ["React", "TypeScript", "NestJS"],
+    notes: [
+      [
+        "Ranking on a touchscreen",
+        "People can drag a card between tiers or tap it and pick a tier from a menu. The menu also lets them edit a card or return it to the unranked pile.",
+      ],
+      [
+        "Letting the audience vote",
+        "The host opens a room and shares a code or QR code. Viewers vote on the items. The host can apply one winning vote at a time or update the whole board at once.",
+      ],
+      [
+        "From live show to saved list",
+        "Presentation mode hides the editing controls during a stream. After the vote, the host can export a PNG for sharing or save the rankings as JSON to edit later.",
+      ],
+    ],
+  },
+  {
+    slug: "redact-privately",
+    title: "Redact Privately",
+    description:
+      "I built a browser tool that removes sensitive details from PDFs and screenshots without uploading the files. It also checks for text hidden under black boxes.",
+    stack: ["Astro", "Preact", "PDF.js"],
+    notes: [
+      [
+        "Why a black box can leak text",
+        "A rectangle can hide a line on screen while leaving the text underneath selectable. I built a checker that compares text positions with the pixels on the rendered page and flags likely gaps in a redaction.",
+      ],
+      [
+        "Keeping files on the device",
+        "The browser reads the document and suggests sensitive details to cover. People can review those suggestions or draw their own boxes. The document stays on the device throughout.",
+      ],
+      [
+        "The trade-off in the export",
+        "The tool writes the redactions into the pixels of each page and creates a new PDF from those images. That removes the original text layer, so the remaining text also loses its search and copy functions.",
+      ],
+    ],
+  },
+]
+
+export const projects = [...products, ...tools, ...games]
 export type { Project }
