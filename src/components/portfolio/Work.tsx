@@ -6,8 +6,8 @@ import { animateReorder } from "@/lib/reorder"
 const filters = {
   All: projects,
   Professional: products,
-  Tools: tools,
   Games: games,
+  Tools: tools,
 }
 const scenes = [
   { name: "Afternoon", slug: "konkan-summer", icon: Sun },

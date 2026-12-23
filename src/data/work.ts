@@ -161,5 +161,5 @@ export const tools: Project[] = [
   },
 ]
 
-export const projects = [...products, ...tools, ...games]
+export const projects = [...products, ...games, ...tools]
 export type { Project }
