@@ -29,7 +29,7 @@ function run(update: () => void, finish?: () => void) {
   })
 }
 
-function canAnimate() {
+export function canAnimate() {
   return (
     "startViewTransition" in document &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches

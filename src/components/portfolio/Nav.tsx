@@ -2,6 +2,7 @@ import { useRef, useState } from "react"
 import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react"
 import { useTheme } from "@/components/theme-provider"
 import { resume } from "@/lib/resume"
+import { revealTheme } from "@/lib/theme-transition"
 
 export function Nav({ pastHero }: { pastHero: boolean }) {
   const { resolvedTheme, setTheme } = useTheme()
@@ -62,7 +63,11 @@ export function Nav({ pastHero }: { pastHero: boolean }) {
       </a>
       <button
         className="icon theme"
-        onClick={() => setTheme(dark ? "light" : "dark")}
+        onClick={(event) =>
+          revealTheme(event.currentTarget, () =>
+            setTheme(dark ? "light" : "dark")
+          )
+        }
         aria-label={dark ? "Use light theme" : "Use dark theme"}
       >
         {dark ? <Sun /> : <Moon />}
